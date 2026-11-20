@@ -1827,6 +1827,10 @@ a {
   transform: scale(1.06);
 }
 
+.project-img-david {
+  object-position: center center;
+}
+
 .project-art-overlay {
   position: absolute;
   inset: 0;

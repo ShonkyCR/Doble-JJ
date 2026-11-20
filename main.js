@@ -344,7 +344,7 @@ const legalDocuments = {
         <p>We implement industry-standard technical safeguards, access controls, and secure communications to protect your information against unauthorized access, loss, or disclosure.</p>
 
         <h4>5. Your Rights & Inquiries</h4>
-        <p>You have the right to request access to, correction of, or deletion of your personal contact records at any time by contacting us directly at <a href="mailto:consultas@doblejsolutions.com" style="color: var(--cyan); text-decoration: underline;">consultas@doblejsolutions.com</a>.</p>
+        <p>You have the right to request access to, correction of, or deletion of your personal contact records at any time by contacting us directly at <a href="mailto:info@doblejsolutions.com" style="color: var(--cyan); text-decoration: underline;">info@doblejsolutions.com</a>.</p>
       `
     },
     disclaimer: {
@@ -397,7 +397,7 @@ const legalDocuments = {
         <p>Aplicamos medidas técnicas estándar, contraseñas robustas y canales cifrados para proteger tu información contra acceso indebido, pérdida o divulgación no autorizada.</p>
 
         <h4>5. Tus Derechos y Contacto</h4>
-        <p>Puedes solicitar la actualización, rectificación o eliminación de tus datos de contacto en cualquier momento escribiéndonos a <a href="mailto:consultas@doblejsolutions.com" style="color: var(--cyan); text-decoration: underline;">consultas@doblejsolutions.com</a>.</p>
+        <p>Puedes solicitar la actualización, rectificación o eliminación de tus datos de contacto en cualquier momento escribiéndonos a <a href="mailto:info@doblejsolutions.com" style="color: var(--cyan); text-decoration: underline;">info@doblejsolutions.com</a>.</p>
       `
     },
     disclaimer: {
