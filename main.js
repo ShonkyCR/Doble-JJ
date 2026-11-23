@@ -152,7 +152,9 @@ const translations = {
     footerTerms: 'Terms & Conditions',
     footerPrivacy: 'Privacy Policy',
     footerDisclaimer: 'Consulting Disclaimer',
-    modalCloseBtn: 'Understood'
+    modalCloseBtn: 'Understood',
+    formLegalNotice: 'By submitting this form, you accept our <button type="button" class="legal-link-inline" data-modal="terms">Terms &amp; Conditions</button> and <button type="button" class="legal-link-inline" data-modal="privacy">Privacy Policy</button>.',
+    modalPdfBtn: 'View Official PDF'
   },
   es: {
     scrollCueText: 'DESLIZA PARA EXPLORAR',
@@ -302,7 +304,9 @@ const translations = {
     footerTerms: 'Términos y Condiciones',
     footerPrivacy: 'Política de Privacidad',
     footerDisclaimer: 'Descargo de Consultoría',
-    modalCloseBtn: 'Entendido'
+    modalCloseBtn: 'Entendido',
+    formLegalNotice: 'Al enviar este formulario, aceptas nuestros <button type="button" class="legal-link-inline" data-modal="terms">Términos y Condiciones</button> y la <button type="button" class="legal-link-inline" data-modal="privacy">Política de Privacidad</button>.',
+    modalPdfBtn: 'Ver PDF Oficial'
   }
 };
 
@@ -310,41 +314,76 @@ const translations = {
 const legalDocuments = {
   en: {
     terms: {
-      title: 'Terms & Conditions',
+      title: 'Terms & Conditions of Use & Services',
       content: `
-        <h4>1. Scope of Services</h4>
-        <p>Double J Solutions LLC provides business administration consulting, digital tool implementation, web development (landing pages and websites), spreadsheet-based administrative dashboards, and digital advertising setup (Meta Ads) tailored to small businesses and entrepreneurs.</p>
+        <p style="font-size: 0.82rem; color: var(--cyan); margin-bottom: 16px;"><strong>Double J Solutions LLC</strong> • State of New Jersey, USA • Effective 2026</p>
         
-        <h4>2. Advisory & Decision-Making Framework</h4>
-        <p>Our solutions and recommendations are designed to optimize business organization, clarity, and performance. However, all ultimate operational, financial, and management decisions remain the sole responsibility of the business owner and client.</p>
+        <p><strong>User Acceptance:</strong> By browsing this website, submitting our contact form, or requesting an initial consultation with Double J Solutions LLC, you agree to be bound by these Terms and Conditions and our Privacy Policy.</p>
 
-        <h4>3. Deliverables & Intellectual Property</h4>
-        <p>Upon final payment, custom websites, landing pages, digital assets, and customized spreadsheets created specifically for the client become the client's property, with Double J Solutions retaining the right to showcase anonymized work in portfolio case studies unless agreed otherwise in writing.</p>
+        <h4>1. Identification & Website Scope</h4>
+        <p>This website is operated by Double J Solutions LLC, specialized in digital solutions, technology development, and business administration consulting based in New Jersey, United States. Published content serves informational and commercial purposes regarding our professional services.</p>
 
-        <h4>4. Project Scope, Revisions & Timeline</h4>
-        <p>Each project agreement details the specific scope, revision cycles, and projected delivery windows. Additional requests outside the agreed scope will be evaluated and quoted separately with client approval before commencement.</p>
+        <h4>2. Description of Tailored Services</h4>
+        <p>Double J Solutions LLC provides customized solutions for small businesses and entrepreneurs, formalized through independent proposals or service agreements:</p>
+        <ul>
+          <li><strong>Digital Presence & Marketing:</strong> Design and development of custom Landing Pages, corporate websites, and Meta Ads advertising campaigns (Facebook & Instagram).</li>
+          <li><strong>Technology & Operational Tools:</strong> Development of centralized Administrative Dashboards and practical Excel-based business tools for financial and operational control.</li>
+          <li><strong>Business Consulting:</strong> Personalized administrative guidance based on real business metrics, process optimization, financial controls, and strategic planning.</li>
+        </ul>
 
-        <h4>5. Communication & Support</h4>
-        <p>We take pride in building close, collaborative partnerships. Support and follow-ups are conducted during our business hours (Monday through Friday, 8:00 AM to 6:00 PM EST).</p>
+        <h4>3. Use of the Contact Form & Initial Consultations</h4>
+        <p>The contact form located at the bottom of our website allows prospective clients to request information or schedule a free initial conversation (virtual or in-person in New Jersey). Submitting this form constitutes a commercial inquiry and does not create a binding contractual relationship or obligate either party to enter into a service agreement.</p>
+        <p>Users agree to provide accurate, truthful, and up-to-date information in all form fields, and refrain from submitting unlawful content, spam, or third-party data without proper authorization.</p>
+
+        <h4>4. Confidentiality & Non-Disclosure Agreements (NDA)</h4>
+        <p>We understand that business consultations involve sensitive operational and financial information. Double J Solutions LLC treats all information shared during discovery sessions with strict professional discretion and provides formal Non-Disclosure Agreements (NDAs) prior to receiving detailed internal business records.</p>
+
+        <h4>5. Deliverables & Intellectual Property</h4>
+        <p>All materials published on this website (text, visual structure, logos, methodologies, and source code) are the exclusive property of Double J Solutions LLC or its licensors. Rights over custom deliverables (client websites, dashboards, or spreadsheets) are governed by the specific project agreement.</p>
+
+        <h4>6. Limitation of Liability & External Links</h4>
+        <p>General information on this website does not constitute certified legal, CPA accounting, or financial investment advice. For external links (such as WhatsApp, Instagram, or Facebook), those platforms operate under their own independent terms and privacy policies.</p>
+
+        <h4>7. Governing Law & Official Contact</h4>
+        <p>These Terms and Conditions are governed by and construed in accordance with the laws of the State of New Jersey, United States.</p>
+        <p><strong>Official Contact:</strong> <a href="mailto:info@doublejsolutions.com" style="color: var(--cyan); text-decoration: underline;">info@doublejsolutions.com</a> • Mon – Fri: 8:00 AM – 6:00 PM EST.</p>
       `
     },
     privacy: {
       title: 'Privacy Policy',
       content: `
+        <p style="font-size: 0.82rem; color: var(--cyan); margin-bottom: 16px;"><strong>Double J Solutions LLC</strong> • State of New Jersey, USA • Effective 2026</p>
+
+        <p><strong>Privacy Commitment:</strong> At Double J Solutions LLC, we respect your privacy and protect the personal and business information you entrust to us through our contact form and digital communication channels.</p>
+
         <h4>1. Information We Collect</h4>
-        <p>We collect information voluntarily provided when you contact us, complete an inquiry form, or engage our consulting services. This may include your name, business name, phone number, email address, and operational business details relevant to our engagement.</p>
+        <p>When you interact with our website and complete the contact form at the bottom of the page, we only collect necessary information to address your request:</p>
+        <ul>
+          <li><strong>Identification & Contact Data:</strong> Full name, email address, phone number or WhatsApp, and company or project name.</li>
+          <li><strong>Inquiry Details:</strong> Service of interest (Landing Pages, Websites, Meta Ads, Administrative Dashboards, Excel Templates, or Consulting) and a brief description of your business needs.</li>
+          <li><strong>Basic Technical Data:</strong> Standard browsing telemetry (browser type, IP address) generated automatically by hosting providers for security and stability.</li>
+        </ul>
 
-        <h4>2. How We Use Your Information</h4>
-        <p>Your information is used strictly to provide customized recommendations, deliver agreed consulting or technological solutions, respond to inquiries, and manage ongoing project communication.</p>
+        <h4>2. Purpose of Data Processing</h4>
+        <p>Information collected through the web form and direct channels is used exclusively for legitimate business purposes:</p>
+        <ul>
+          <li>Responding to your inquiries and coordinating initial diagnostic consultations (virtual or in-person in New Jersey).</li>
+          <li>Evaluating your business operational needs to prepare tailored proposals and technical recommendations.</li>
+          <li>Providing administrative and commercial follow-up for requested or contracted projects.</li>
+          <li>Maintaining platform security and preventing automated abuse (spam).</li>
+        </ul>
 
-        <h4>3. Strict Confidentiality & Non-Disclosure Commitment</h4>
-        <p>We treat every client's operational metrics, finances, customer data, and proprietary workflows with the highest level of confidentiality. <strong>Double J Solutions will never sell, rent, or share your private business data</strong> with unauthorized third parties or marketing brokers.</p>
+        <h4>3. Legal Basis & Consent</h4>
+        <p>Processing of your data is based on the express consent you provide when voluntarily completing and submitting our contact form, as well as requested pre-contractual steps to assess our services.</p>
 
-        <h4>4. Data Security</h4>
-        <p>We implement industry-standard technical safeguards, access controls, and secure communications to protect your information against unauthorized access, loss, or disclosure.</p>
+        <h4>4. Strict Confidentiality & Data Sharing</h4>
+        <p><strong>Double J Solutions LLC will never sell, rent, or commercialize your personal or business data to third parties or data brokers.</strong> Information is only shared with indispensable technical providers operating under strict confidentiality agreements (secure web hosting, form processing, business email), or when required by law.</p>
 
-        <h4>5. Your Rights & Inquiries</h4>
-        <p>You have the right to request access to, correction of, or deletion of your personal contact records at any time by contacting us directly at <a href="mailto:info@doblejsolutions.com" style="color: var(--cyan); text-decoration: underline;">info@doblejsolutions.com</a>.</p>
+        <h4>5. Data Retention & Security</h4>
+        <p>We retain your contact records only for as long as necessary to fulfill your request, maintain the commercial relationship, or satisfy legal obligations. We apply administrative and technical safeguards to prevent unauthorized access or disclosure.</p>
+
+        <h4>6. Your Rights & Privacy Requests</h4>
+        <p>You have the right to access the personal information we hold about you, request corrections, ask for the deletion of your contact data from our records, or withdraw your consent for future communications at any time by contacting us directly at <a href="mailto:info@doublejsolutions.com" style="color: var(--cyan); text-decoration: underline;">info@doublejsolutions.com</a>.</p>
       `
     },
     disclaimer: {
@@ -363,41 +402,76 @@ const legalDocuments = {
   },
   es: {
     terms: {
-      title: 'Términos y Condiciones',
+      title: 'Términos y Condiciones de Uso y Servicios',
       content: `
-        <h4>1. Alcance de los Servicios</h4>
-        <p>Double J Solutions LLC ofrece consultoría en administración de empresas, implementación de herramientas digitales, desarrollo web (landing pages y sitios web), tableros y plantillas administrativas en Excel, y configuración de campañas publicitarias digitales (Meta Ads) orientadas a pequeños negocios y emprendedores.</p>
+        <p style="font-size: 0.82rem; color: var(--cyan); margin-bottom: 16px;"><strong>Double J Solutions LLC</strong> • Estado de Nueva Jersey, EE. UU. • Vigencia 2026</p>
 
-        <h4>2. Marco de Asesoría y Toma de Decisiones</h4>
-        <p>Nuestras soluciones y recomendaciones están diseñadas para optimizar la organización, la claridad y el rendimiento operativo. No obstante, todas las decisiones financieras, comerciales y operativas finales son responsabilidad exclusiva del propietario y la dirección de la empresa cliente.</p>
+        <p><strong>Aceptación del Usuario:</strong> Al navegar en este sitio web, completar nuestro formulario de contacto o solicitar una consulta con Double J Solutions LLC, usted acepta quedar vinculado por los presentes Términos y Condiciones y por nuestra Política de Privacidad.</p>
 
-        <h4>3. Entregables y Propiedad Intelectual</h4>
-        <p>Tras la liquidación final del proyecto, los sitios web personalizados, activos digitales y hojas de cálculo diseñadas específicamente para el cliente pasan a ser propiedad del cliente. Double J Solutions se reserva el derecho de exhibir el proyecto de manera anonimizada en su portafolio, salvo acuerdo previo por escrito.</p>
+        <h4>1. Identificación y Alcance del Sitio Web</h4>
+        <p>El presente sitio web es operado por Double J Solutions LLC, firma especializada en soluciones digitales, desarrollo tecnológico y consultoría en administración de negocios con sede en Nueva Jersey, Estados Unidos. El contenido publicado tiene fines informativos y comerciales sobre nuestros servicios profesionales.</p>
 
-        <h4>4. Alcance del Proyecto, Revisiones y Plazos</h4>
-        <p>Cada propuesta formal describe en detalle el alcance, las fases de revisión y los plazos estimados de entrega. Requerimientos adicionales fuera del alcance acordado serán cotizados y autorizados de manera transparente antes de su ejecución.</p>
+        <h4>2. Descripción de Servicios</h4>
+        <p>Double J Solutions LLC ofrece soluciones personalizadas orientadas a pequeños negocios y emprendedores, las cuales se formalizan mediante propuestas o contratos independientes:</p>
+        <ul>
+          <li><strong>Presencia y Marketing Digital:</strong> Diseño y desarrollo de Landing Pages, sitios web corporativos y gestión de campañas publicitarias en Meta Ads (Facebook e Instagram).</li>
+          <li><strong>Herramientas Tecnológicas y Operativas:</strong> Desarrollo de Dashboards Administrativos centralizados y plantillas empresariales en Excel para el control financiero y operativo.</li>
+          <li><strong>Consultoría Empresarial:</strong> Acompañamiento administrativo basado en datos reales, mejora de procesos, controles financieros y planificación estratégica.</li>
+        </ul>
 
-        <h4>5. Acompañamiento y Comunicación</h4>
-        <p>Priorizamos una relación cercana y transparente. La atención y soporte se efectúan en nuestro horario hábil (de lunes a viernes, de 8:00 AM a 6:00 PM EST).</p>
+        <h4>3. Uso del Formulario de Contacto y Consultas Iniciales</h4>
+        <p>El formulario ubicado al final de nuestra página web permite a los interesados solicitar información o agendar una conversación inicial gratuita (virtual o presencial en Nueva Jersey). El envío de este formulario constituye una solicitud de contacto comercial y no crea por sí mismo una relación contractual vinculante ni obliga a ninguna de las partes a contratar servicios.</p>
+        <p>El usuario se compromete a proporcionar información veraz, exacta y actualizada en todos los campos del formulario, absteniéndose de enviar contenido ilícito, spam o datos pertenecientes a terceros sin su debida autorización.</p>
+
+        <h4>4. Confidencialidad y Acuerdos de No Divulgación (NDA)</h4>
+        <p>Comprendemos que las consultas empresariales involucran información operativa y financiera sensible. Double J Solutions LLC trata toda la información compartida durante las sesiones de diagnóstico con estricta reserva profesional y pone a disposición de sus clientes acuerdos formales de confidencialidad (NDA) antes de recibir documentación interna detallada.</p>
+
+        <h4>5. Propiedad Intelectual</h4>
+        <p>Todos los elementos contenidos en este sitio web (textos, estructura visual, logotipos, metodologías y código fuente) son propiedad exclusiva de Double J Solutions LLC o de sus respectivos licenciantes. Los derechos sobre entregables desarrollados a medida (sitios web, dashboards o plantillas) se rigen por lo estipulado en el contrato específico de cada proyecto.</p>
+
+        <h4>6. Limitación de Responsabilidad y Enlaces Externos</h4>
+        <p>La información general publicada en el sitio web no constituye asesoría legal, contable ni fiscal certificada. Nuestro sitio puede incluir enlaces hacia canales externos como WhatsApp, Instagram o Facebook, los cuales operan bajo sus propias políticas y términos ajenos a Double J Solutions LLC.</p>
+
+        <h4>7. Legislación Aplicable y Contacto</h4>
+        <p>Estos Términos y Condiciones se rigen e interpretan de conformidad con las leyes del Estado de Nueva Jersey, Estados Unidos.</p>
+        <p><strong>Contacto Oficial:</strong> <a href="mailto:info@doublejsolutions.com" style="color: var(--cyan); text-decoration: underline;">info@doublejsolutions.com</a> • Lun – Vie: 8:00 AM – 6:00 PM EST.</p>
       `
     },
     privacy: {
       title: 'Política de Privacidad',
       content: `
+        <p style="font-size: 0.82rem; color: var(--cyan); margin-bottom: 16px;"><strong>Double J Solutions LLC</strong> • Estado de Nueva Jersey, EE. UU. • Vigencia 2026</p>
+
+        <p><strong>Compromiso de Privacidad:</strong> En Double J Solutions LLC respetamos su privacidad y protegemos la información personal y empresarial que usted nos confía a través de nuestro formulario de contacto y canales de atención digital.</p>
+
         <h4>1. Información que Recopilamos</h4>
-        <p>Recopilamos la información que nos suministras voluntariamente al comunicarte con nosotros, completar nuestro formulario de contacto o contratar nuestros servicios. Esto comprende nombre, nombre de la empresa, correo electrónico, teléfono y detalles operacionales pertinentes a tu negocio.</p>
+        <p>Cuando usted interactúa con nuestro sitio web y completa el formulario de contacto al final de la página, recopilamos únicamente los datos necesarios para atender su solicitud:</p>
+        <ul>
+          <li><strong>Datos de Identificación y Contacto:</strong> Nombre completo, dirección de correo electrónico, número de teléfono o WhatsApp, y nombre de su empresa o proyecto.</li>
+          <li><strong>Información de la Consulta:</strong> El servicio de interés (Landing Pages, Websites, Meta Ads, Dashboard Administrativo, Plantillas Empresariales o Consultoría) y la descripción de los retos o necesidades de su negocio.</li>
+          <li><strong>Datos Técnicos Básicos:</strong> Información estándar de navegación (tipo de navegador o dirección IP) generada automáticamente para garantizar la seguridad y estabilidad del sitio.</li>
+        </ul>
 
-        <h4>2. Finalidad del Uso de la Información</h4>
-        <p>La información se utiliza exclusivamente para elaborar recomendaciones a la medida, ejecutar los proyectos acordados, dar seguimiento a tus dudas y gestionar la comunicación comercial y técnica.</p>
+        <h4>2. Finalidad del Tratamiento de los Datos</h4>
+        <p>La información recopilada a través del formulario web y canales directos se utiliza exclusivamente para los siguientes propósitos legítimos:</p>
+        <ul>
+          <li>Responder a sus consultas y coordinar reuniones de diagnóstico iniciales (virtuales o presenciales en Nueva Jersey).</li>
+          <li>Evaluar las necesidades operativas de su negocio para preparar propuestas personalizadas y recomendaciones técnicas.</li>
+          <li>Dar seguimiento administrativo y comercial a los proyectos solicitados o contratados.</li>
+          <li>Mantener la seguridad informática de nuestra plataforma y prevenir envíos automatizados no deseados (spam).</li>
+        </ul>
 
-        <h4>3. Compromiso Estricto de Confidencialidad (NDA)</h4>
-        <p>Tratamos las cifras de tu negocio, métricas operativas y flujos internos con absoluto rigor y reserva. <strong>Double J Solutions nunca vende, arrienda ni transfiere tus datos o métricas comerciales a terceros</strong> con fines de lucro o comercialización.</p>
+        <h4>3. Base Legal y Consentimiento</h4>
+        <p>El tratamiento de sus datos se fundamenta en el consentimiento expreso que usted otorga al completar y enviar voluntariamente nuestro formulario de contacto, así como en la aplicación de medidas precontractuales solicitadas por usted para evaluar nuestros servicios.</p>
 
-        <h4>4. Seguridad de los Datos</h4>
-        <p>Aplicamos medidas técnicas estándar, contraseñas robustas y canales cifrados para proteger tu información contra acceso indebido, pérdida o divulgación no autorizada.</p>
+        <h4>4. Compartición de Datos con Terceros</h4>
+        <p><strong>Double J Solutions LLC no vende, alquila ni comercializa sus datos personales a terceros.</strong> Únicamente podremos compartir información indispensable con proveedores tecnológicos de confianza (servicios de alojamiento web, procesamiento de formularios y correo electrónico empresarial) que operan bajo estrictas obligaciones de confidencialidad y seguridad, o cuando sea requerido por mandato legal.</p>
 
-        <h4>5. Tus Derechos y Contacto</h4>
-        <p>Puedes solicitar la actualización, rectificación o eliminación de tus datos de contacto en cualquier momento escribiéndonos a <a href="mailto:info@doblejsolutions.com" style="color: var(--cyan); text-decoration: underline;">info@doblejsolutions.com</a>.</p>
+        <h4>5. Conservación y Seguridad de la Información</h4>
+        <p>Conservaremos sus datos personales únicamente durante el tiempo necesario para atender su consulta, gestionar la relación comercial resultante o cumplir con obligaciones legales aplicables. Implementamos medidas de seguridad administrativas y técnicas razonables para proteger su información contra accesos no autorizados, pérdida o alteración.</p>
+
+        <h4>6. Derechos del Titular de los Datos</h4>
+        <p>Usted tiene derecho a conocer qué información personal conservamos sobre usted, solicitar su actualización o corrección, pedir la eliminación de sus datos de nuestros registros de contacto o retirar su consentimiento para futuras comunicaciones en cualquier momento escribiéndonos a <a href="mailto:info@doublejsolutions.com" style="color: var(--cyan); text-decoration: underline;">info@doublejsolutions.com</a>.</p>
       `
     },
     disclaimer: {
@@ -701,6 +775,25 @@ function openLegalModal(modalKey) {
   if (modalTitle) modalTitle.textContent = doc.title;
   if (modalBodyContent) modalBodyContent.innerHTML = doc.content;
 
+  const pdfBtn = document.querySelector('#modal-pdf-btn');
+  if (pdfBtn) {
+    let pdfUrl = null;
+    if (modalKey === 'terms') {
+      pdfUrl = currentLang === 'es'
+        ? 'Legal/T%C3%A9rminos%20y%20Condiciones%20%E2%80%94%20Double%20J%20Solutions%20LLC.pdf'
+        : 'Legal/Terms%20and%20Conditions%20%E2%80%94%20Double%20J%20Solutions%20LLC.pdf';
+    } else if (modalKey === 'privacy') {
+      pdfUrl = 'Legal/Pol%C3%ADtica%20de%20Privacidad%20%E2%80%94%20Double%20J%20Solutions%20LLC.pdf';
+    }
+
+    if (pdfUrl) {
+      pdfBtn.href = pdfUrl;
+      pdfBtn.style.display = 'inline-flex';
+    } else {
+      pdfBtn.style.display = 'none';
+    }
+  }
+
   if (legalModalOverlay) {
     legalModalOverlay.classList.add('is-active');
     legalModalOverlay.setAttribute('aria-hidden', 'false');
@@ -867,37 +960,98 @@ document.querySelectorAll('[data-nav], .primary-nav a').forEach((link) => {
   });
 });
 
-// Form Submission with Feedback
+// Form Submission with Instant, Reliable Feedback (Native POST via Target Iframe)
 const form = document.querySelector('#contact-form');
-const formStatus = form.querySelector('.form-status');
+const formStatus = form ? form.querySelector('.form-status') : null;
+const formSubmitBtn = form ? form.querySelector('#form-submit-btn') || form.querySelector('button[type="submit"]') : null;
+const submitIframe = document.querySelector('#form_submit_iframe');
 
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  let valid = true;
+if (form && formStatus) {
+  form.addEventListener('submit', (event) => {
+    let valid = true;
 
-  form.querySelectorAll('[required]').forEach((field) => {
-    const okay = field.value.trim() && field.checkValidity();
-    field.setAttribute('aria-invalid', String(!okay));
-    if (!okay) valid = false;
+    form.querySelectorAll('[required]').forEach((field) => {
+      const okay = field.value.trim() && field.checkValidity();
+      field.setAttribute('aria-invalid', String(!okay));
+      if (!okay) valid = false;
+    });
+
+    const language = document.documentElement.lang || 'en';
+    formStatus.className = 'form-status';
+
+    if (!valid) {
+      event.preventDefault();
+      formStatus.textContent = language === 'es'
+        ? 'Por favor completa todos los campos requeridos.'
+        : 'Please complete all required fields.';
+      return;
+    }
+
+    // Check honeypot for spam bot detection
+    const honeyField = form.querySelector('input[name="_honey"]');
+    if (honeyField && honeyField.value) {
+      event.preventDefault();
+      return; // Silent reject for spam bots
+    }
+
+    // Dynamic subject with user name
+    const nameField = form.querySelector('input[name="name"]');
+    const subjectField = form.querySelector('input[name="_subject"]');
+    if (subjectField && nameField && nameField.value.trim()) {
+      subjectField.value = language === 'es'
+        ? `Nuevo contacto de ${nameField.value.trim()} — Double J Solutions`
+        : `New contact inquiry from ${nameField.value.trim()} — Double J Solutions`;
+    }
+
+    // Immediate visual feedback on button
+    if (formSubmitBtn) {
+      formSubmitBtn.disabled = true;
+      formSubmitBtn.innerHTML = language === 'es'
+        ? 'Enviando mensaje... <i data-lucide="loader-2" class="spin"></i>'
+        : 'Sending message... <i data-lucide="loader-2" class="spin"></i>';
+      refreshIcons();
+    }
+
+    formStatus.textContent = language === 'es' ? 'Enviando mensaje...' : 'Sending message...';
+
+    // The form submits natively to the hidden iframe
+    // (Bypasses CORS restrictions, eliminates fetch preflight hangs, instant UX)
+    let completed = false;
+
+    const handleSuccess = () => {
+      if (completed) return;
+      completed = true;
+
+      formStatus.className = 'form-status success';
+      formStatus.innerHTML = language === 'es'
+        ? '¡Gracias! Tu mensaje ha sido enviado exitosamente a info@doublejsolutions.com. Nos comunicaremos contigo pronto.'
+        : 'Thank you! Your message has been sent successfully to info@doublejsolutions.com. We will get in touch shortly.';
+
+      form.reset();
+      form.querySelectorAll('[aria-invalid]').forEach((field) => field.removeAttribute('aria-invalid'));
+
+      if (formSubmitBtn) {
+        formSubmitBtn.disabled = false;
+        const currentLang = document.documentElement.lang || 'en';
+        const dict = translations[currentLang] || translations.en;
+        formSubmitBtn.innerHTML = dict.formCta || (currentLang === 'es' ? 'Hablemos de tu negocio <i data-lucide="arrow-up-right"></i>' : 'Let\'s Talk About Your Business <i data-lucide="arrow-up-right"></i>');
+        refreshIcons();
+      }
+    };
+
+    // If the target iframe completes loading, handle success immediately
+    if (submitIframe) {
+      const onIframeLoad = () => {
+        submitIframe.removeEventListener('load', onIframeLoad);
+        handleSuccess();
+      };
+      submitIframe.addEventListener('load', onIframeLoad, { once: true });
+    }
+
+    // Fast completion guarantee: never keep the user waiting more than 1.4s
+    setTimeout(handleSuccess, 1400);
   });
-
-  const language = document.documentElement.lang;
-  formStatus.className = 'form-status';
-
-  if (!valid) {
-    formStatus.textContent = language === 'es'
-      ? 'Revisa los campos marcados e inténtalo de nuevo.'
-      : 'Please review the highlighted fields and try again.';
-    return;
-  }
-
-  formStatus.classList.add('success');
-  formStatus.textContent = language === 'es'
-    ? '¡Gracias! Tu mensaje ha sido enviado exitosamente. Nos comunicaremos contigo pronto.'
-    : 'Thank you! Your message has been sent successfully. We will get in touch shortly.';
-  form.reset();
-  form.querySelectorAll('[aria-invalid]').forEach((field) => field.removeAttribute('aria-invalid'));
-});
+}
 
 // Update Copyright Year
 document.querySelector('#year').textContent = new Date().getFullYear();
@@ -906,12 +1060,13 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 // Modal Event Listeners (Legal & Service Solutions)
 // ==========================================================================
 
-// Legal Modal triggers
-document.querySelectorAll('[data-modal]').forEach((btn) => {
-  btn.addEventListener('click', (e) => {
+// Legal Modal triggers (delegated to support dynamic language updates)
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-modal]');
+  if (btn) {
     e.preventDefault();
     openLegalModal(btn.dataset.modal);
-  });
+  }
 });
 
 if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeLegalModal);

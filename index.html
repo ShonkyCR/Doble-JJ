@@ -474,11 +474,11 @@
                 <strong>+1 (908) 937-2979</strong>
               </div>
             </a>
-            <a href="mailto:info@doblejsolutions.com">
+            <a href="mailto:info@doublejsolutions.com">
               <span><i data-lucide="mail"></i></span>
               <div>
                 <small data-i18n="emailCardLabel">EMAIL</small>
-                <strong>info@doblejsolutions.com</strong>
+                <strong>info@doublejsolutions.com</strong>
               </div>
             </a>
             <a href="https://wa.me/19089372979" target="_blank" rel="noreferrer">
@@ -491,7 +491,15 @@
           </div>
         </div>
 
-        <form class="contact-form" id="contact-form" novalidate data-animate="fade-up">
+        <iframe name="form_submit_iframe" id="form_submit_iframe" style="display:none;" tabindex="-1" title="Form submission frame"></iframe>
+        <form class="contact-form" id="contact-form" action="https://formsubmit.co/info@doublejsolutions.com" method="POST" target="form_submit_iframe" novalidate data-animate="fade-up">
+          <!-- FormSubmit Configuration -->
+          <input type="hidden" name="_subject" value="Nuevo contacto desde la web — Double J Solutions" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <!-- Honeypot anti-spam -->
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
           <div class="form-heading">
             <span data-i18n="formEyebrow">TELL US A LITTLE ABOUT YOUR BUSINESS</span>
             <h3 data-i18n="formTitle">Let's make your next decision a smarter one.</h3>
@@ -516,10 +524,13 @@
             <span data-i18n="messageLabel">How can we help?</span>
             <textarea name="message" rows="4" required placeholder="Tell us what you would like to improve..." data-placeholder-en="Tell us what you would like to improve..." data-placeholder-es="Cuéntanos qué te gustaría mejorar..."></textarea>
           </label>
-          <button class="button button-green button-arrow" type="submit" data-i18n="formCta">
+          <button class="button button-green button-arrow" type="submit" id="form-submit-btn" data-i18n="formCta">
             Let's Talk About Your Business <i data-lucide="arrow-up-right"></i>
           </button>
           <p class="form-status" role="status" aria-live="polite"></p>
+          <p class="form-legal-notice">
+            <span data-i18n="formLegalNotice">By submitting this form, you accept our <button type="button" class="legal-link-inline" data-modal="terms">Terms &amp; Conditions</button> and <button type="button" class="legal-link-inline" data-modal="privacy">Privacy Policy</button>.</span>
+          </p>
           <p class="form-footnote" data-i18n="formNote">Initial contact is free. Virtual and in-person consultations available in New Jersey.</p>
         </form>
       </div>
@@ -543,7 +554,7 @@
         </div>
         <div class="footer-socials">
           <a href="tel:+19089372979" aria-label="Phone" title="Call us: +1 (908) 937-2979"><i data-lucide="phone"></i></a>
-          <a href="mailto:info@doblejsolutions.com" aria-label="Email" title="Email: info@doblejsolutions.com"><i data-lucide="mail"></i></a>
+          <a href="mailto:info@doublejsolutions.com" aria-label="Email" title="Email: info@doublejsolutions.com"><i data-lucide="mail"></i></a>
           <a href="https://wa.me/19089372979" target="_blank" rel="noreferrer" aria-label="WhatsApp" title="WhatsApp"><i data-lucide="message-circle"></i></a>
         </div>
       </div>
@@ -587,7 +598,7 @@
           </p>
           <div class="contact-direct">
             <a href="tel:+19089372979" class="direct-link"><i data-lucide="phone"></i> <span>+1 (908) 937-2979</span></a>
-            <a href="mailto:info@doblejsolutions.com" class="direct-link"><i data-lucide="mail"></i> <span>info@doblejsolutions.com</span></a>
+            <a href="mailto:info@doublejsolutions.com" class="direct-link"><i data-lucide="mail"></i> <span>info@doublejsolutions.com</span></a>
             <a href="https://wa.me/19089372979" target="_blank" rel="noreferrer" class="direct-link"><i data-lucide="message-circle"></i> <span>WhatsApp</span></a>
           </div>
         </div>
@@ -629,7 +640,13 @@
         <!-- Content injected dynamically via JavaScript -->
       </div>
       <div class="modal-footer">
-        <span class="modal-footnote">Double J Solutions — Digital tools &amp; business administration</span>
+        <div class="modal-footer-left">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="modal-pdf-btn" id="modal-pdf-btn" style="display: none;">
+            <i data-lucide="file-text"></i>
+            <span id="modal-pdf-label" data-i18n="modalPdfBtn">View Official PDF</span>
+          </a>
+          <span class="modal-footnote">Double J Solutions — Digital tools &amp; business administration</span>
+        </div>
         <button type="button" class="button button-small button-green modal-ok-btn" id="modal-ok-btn" data-i18n="modalCloseBtn">Understood</button>
       </div>
     </div>
