@@ -960,14 +960,14 @@ document.querySelectorAll('[data-nav], .primary-nav a').forEach((link) => {
   });
 });
 
-// Form Submission with Instant, Reliable Feedback (Native POST via Target Iframe)
+// Form Submission with Web3Forms (Direct, Ultra-Fast, No Iframe Activation Traps)
 const form = document.querySelector('#contact-form');
 const formStatus = form ? form.querySelector('.form-status') : null;
 const formSubmitBtn = form ? form.querySelector('#form-submit-btn') || form.querySelector('button[type="submit"]') : null;
-const submitIframe = document.querySelector('#form_submit_iframe');
 
 if (form && formStatus) {
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
     let valid = true;
 
     form.querySelectorAll('[required]').forEach((field) => {
@@ -980,7 +980,6 @@ if (form && formStatus) {
     formStatus.className = 'form-status';
 
     if (!valid) {
-      event.preventDefault();
       formStatus.textContent = language === 'es'
         ? 'Por favor completa todos los campos requeridos.'
         : 'Please complete all required fields.';
@@ -988,19 +987,30 @@ if (form && formStatus) {
     }
 
     // Check honeypot for spam bot detection
-    const honeyField = form.querySelector('input[name="_honey"]');
-    if (honeyField && honeyField.value) {
-      event.preventDefault();
+    const botcheck = form.querySelector('input[name="botcheck"]');
+    if (botcheck && botcheck.checked) {
       return; // Silent reject for spam bots
     }
 
-    // Dynamic subject with user name
-    const nameField = form.querySelector('input[name="name"]');
-    const subjectField = form.querySelector('input[name="_subject"]');
-    if (subjectField && nameField && nameField.value.trim()) {
-      subjectField.value = language === 'es'
-        ? `Nuevo contacto de ${nameField.value.trim()} — Double J Solutions`
-        : `New contact inquiry from ${nameField.value.trim()} — Double J Solutions`;
+    const accessKeyInput = form.querySelector('input[name="access_key"]');
+    const accessKey = (accessKeyInput && accessKeyInput.value.trim()) || '2d343781-8758-4519-9639-c5f39e853d29';
+
+    const name = form.querySelector('input[name="name"]')?.value.trim() || '';
+    const phone = form.querySelector('input[name="phone"]')?.value.trim() || '';
+    const email = form.querySelector('input[name="email"]')?.value.trim() || '';
+    const business = form.querySelector('input[name="business"]')?.value.trim() || '';
+    const message = form.querySelector('textarea[name="message"]')?.value.trim() || '';
+
+    // If Access Key is not yet configured, provide instant WhatsApp fallback with pre-filled message
+    if (!accessKey || accessKey === 'YOUR_ACCESS_KEY_HERE') {
+      const waText = encodeURIComponent(
+        `Hola Double J Solutions,\n\nMi nombre es: ${name}\nEmpresa: ${business}\nTeléfono: ${phone}\nCorreo: ${email}\n\nMensaje:\n${message}`
+      );
+      formStatus.className = 'form-status';
+      formStatus.innerHTML = language === 'es'
+        ? `Falta ingresar la clave de envío (Access Key). Mientras tanto, puedes <a href="https://wa.me/19089372979?text=${waText}" target="_blank" style="color: var(--cyan); text-decoration: underline; font-weight: 700;">enviar este mensaje directamente por WhatsApp haciendo clic aquí</a> o escribir a info@doublejsolutions.com.`
+        : `Access Key not configured yet. In the meantime, you can <a href="https://wa.me/19089372979?text=${waText}" target="_blank" style="color: var(--cyan); text-decoration: underline; font-weight: 700;">send this message via WhatsApp by clicking here</a> or email info@doublejsolutions.com.`;
+      return;
     }
 
     // Immediate visual feedback on button
@@ -1014,22 +1024,55 @@ if (form && formStatus) {
 
     formStatus.textContent = language === 'es' ? 'Enviando mensaje...' : 'Sending message...';
 
-    // The form submits natively to the hidden iframe
-    // (Bypasses CORS restrictions, eliminates fetch preflight hangs, instant UX)
-    let completed = false;
+    const payload = {
+      access_key: accessKey,
+      name: name,
+      phone: phone,
+      email: email,
+      business: business,
+      message: message,
+      subject: language === 'es'
+        ? `Nuevo contacto web de ${name} — Double J Solutions`
+        : `New web contact inquiry from ${name} — Double J Solutions`,
+      from_name: 'Double J Solutions Web'
+    };
 
-    const handleSuccess = () => {
-      if (completed) return;
-      completed = true;
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
 
-      formStatus.className = 'form-status success';
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok && data.success) {
+        const waText = encodeURIComponent(
+          `Hola Double J Solutions,\n\nAcabo de enviar el formulario de contacto web.\nNombre: ${name}\nEmpresa: ${business}\nTeléfono: ${phone}\n\nMensaje:\n${message}`
+        );
+
+        formStatus.className = 'form-status success';
+        formStatus.innerHTML = language === 'es'
+          ? `¡Gracias, ${name}! Tu mensaje ha sido enviado exitosamente a info@doublejsolutions.com.<br><span style="display:inline-block; margin-top:6px; font-size:0.75rem;">¿Deseas respuesta inmediata? <a href="https://wa.me/19089372979?text=${waText}" target="_blank" style="color: #10B981; text-decoration: underline; font-weight:700;">Escríbenos directamente por WhatsApp <i data-lucide="arrow-up-right" style="width:12px; height:12px; vertical-align:middle;"></i></a></span>`
+          : `Thank you, ${name}! Your message has been sent successfully to info@doublejsolutions.com.<br><span style="display:inline-block; margin-top:6px; font-size:0.75rem;">Need an immediate reply? <a href="https://wa.me/19089372979?text=${waText}" target="_blank" style="color: #10B981; text-decoration: underline; font-weight:700;">Chat directly on WhatsApp <i data-lucide="arrow-up-right" style="width:12px; height:12px; vertical-align:middle;"></i></a></span>`;
+
+        form.reset();
+        form.querySelectorAll('[aria-invalid]').forEach((field) => field.removeAttribute('aria-invalid'));
+      } else {
+        throw new Error(data.message || 'Error al enviar');
+      }
+    } catch (err) {
+      const waText = encodeURIComponent(
+        `Hola Double J Solutions,\n\nMi nombre es: ${name}\nEmpresa: ${business}\nTeléfono: ${phone}\nCorreo: ${email}\n\nMensaje:\n${message}`
+      );
+      formStatus.className = 'form-status';
       formStatus.innerHTML = language === 'es'
-        ? '¡Gracias! Tu mensaje ha sido enviado exitosamente a info@doublejsolutions.com. Nos comunicaremos contigo pronto.'
-        : 'Thank you! Your message has been sent successfully to info@doublejsolutions.com. We will get in touch shortly.';
-
-      form.reset();
-      form.querySelectorAll('[aria-invalid]').forEach((field) => field.removeAttribute('aria-invalid'));
-
+        ? `No se pudo enviar el correo en este momento. <a href="https://wa.me/19089372979?text=${waText}" target="_blank" style="color: var(--cyan); text-decoration: underline; font-weight:700;">Haz clic aquí para enviarlo por WhatsApp</a> o escribe directamente a info@doublejsolutions.com.`
+        : `Could not send email at this time. <a href="https://wa.me/19089372979?text=${waText}" target="_blank" style="color: var(--cyan); text-decoration: underline; font-weight:700;">Click here to send via WhatsApp</a> or email info@doublejsolutions.com directly.`;
+    } finally {
       if (formSubmitBtn) {
         formSubmitBtn.disabled = false;
         const currentLang = document.documentElement.lang || 'en';
@@ -1037,19 +1080,7 @@ if (form && formStatus) {
         formSubmitBtn.innerHTML = dict.formCta || (currentLang === 'es' ? 'Hablemos de tu negocio <i data-lucide="arrow-up-right"></i>' : 'Let\'s Talk About Your Business <i data-lucide="arrow-up-right"></i>');
         refreshIcons();
       }
-    };
-
-    // If the target iframe completes loading, handle success immediately
-    if (submitIframe) {
-      const onIframeLoad = () => {
-        submitIframe.removeEventListener('load', onIframeLoad);
-        handleSuccess();
-      };
-      submitIframe.addEventListener('load', onIframeLoad, { once: true });
     }
-
-    // Fast completion guarantee: never keep the user waiting more than 1.4s
-    setTimeout(handleSuccess, 1400);
   });
 }
 

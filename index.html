@@ -491,14 +491,13 @@
           </div>
         </div>
 
-        <iframe name="form_submit_iframe" id="form_submit_iframe" style="display:none;" tabindex="-1" title="Form submission frame"></iframe>
-        <form class="contact-form" id="contact-form" action="https://formsubmit.co/info@doublejsolutions.com" method="POST" target="form_submit_iframe" novalidate data-animate="fade-up">
-          <!-- FormSubmit Configuration -->
-          <input type="hidden" name="_subject" value="Nuevo contacto desde la web — Double J Solutions" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
+        <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate data-animate="fade-up">
+          <!-- Web3Forms: Access Key configurada para info@doublejsolutions.com -->
+          <input type="hidden" name="access_key" id="web3forms_key" value="2d343781-8758-4519-9639-c5f39e853d29" />
+          <input type="hidden" name="subject" value="Nuevo contacto desde la web — Double J Solutions" />
+          <input type="hidden" name="from_name" value="Double J Solutions Web" />
           <!-- Honeypot anti-spam -->
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none;" />
 
           <div class="form-heading">
             <span data-i18n="formEyebrow">TELL US A LITTLE ABOUT YOUR BUSINESS</span>
@@ -556,6 +555,13 @@
           <a href="tel:+19089372979" aria-label="Phone" title="Call us: +1 (908) 937-2979"><i data-lucide="phone"></i></a>
           <a href="mailto:info@doublejsolutions.com" aria-label="Email" title="Email: info@doublejsolutions.com"><i data-lucide="mail"></i></a>
           <a href="https://wa.me/19089372979" target="_blank" rel="noreferrer" aria-label="WhatsApp" title="WhatsApp"><i data-lucide="message-circle"></i></a>
+          <a href="https://www.instagram.com/doblejsolutions" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram: @doblejsolutions">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+            </svg>
+          </a>
         </div>
       </div>
 
@@ -600,6 +606,14 @@
             <a href="tel:+19089372979" class="direct-link"><i data-lucide="phone"></i> <span>+1 (908) 937-2979</span></a>
             <a href="mailto:info@doublejsolutions.com" class="direct-link"><i data-lucide="mail"></i> <span>info@doublejsolutions.com</span></a>
             <a href="https://wa.me/19089372979" target="_blank" rel="noreferrer" class="direct-link"><i data-lucide="message-circle"></i> <span>WhatsApp</span></a>
+            <a href="https://www.instagram.com/doblejsolutions" target="_blank" rel="noreferrer" class="direct-link">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+              <span>@doblejsolutions</span>
+            </a>
           </div>
         </div>
       </div>
