@@ -1,0 +1,12 @@
+DirectoryIndex index.html index.php
+
+<IfModule mod_dir.c>
+    DirectorySlash On
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Servir /dashboard/ directamente sin interferir ni redirigir al index.html principal
+    RewriteRule ^dashboard(/.*)?$ - [L]
+</IfModule>

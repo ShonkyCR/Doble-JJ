@@ -1,0 +1,11 @@
+# Credenciales y configuración local/producción (crear desde dashboard/config.example.php)
+dashboard/config.php
+
+# Archivos subidos por los usuarios en el dashboard
+dashboard/uploads/*
+!dashboard/uploads/.htaccess
+
+# Archivos temporales / sistema operativo
+.DS_Store
+Thumbs.db
+*.log

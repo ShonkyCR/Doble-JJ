@@ -1,0 +1,27 @@
+DirectoryIndex index.php
+Options -Indexes
+
+<IfModule mod_dir.c>
+    DirectorySlash On
+</IfModule>
+
+# Proteger archivos sensibles de configuración, conexión y reglas
+<FilesMatch "^(config(\.example)?\.php|db\.php|\.htaccess)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquear acceso HTTP directo a carpetas internas (sql/ e includes/)
+    RewriteRule ^(sql|includes)(/.*)?$ - [F,L]
+
+    # Evitar redirecciones desde la raíz del sitio hacia el index.html estático
+    RewriteRule ^ - [L]
+</IfModule>
