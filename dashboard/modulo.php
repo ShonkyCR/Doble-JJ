@@ -74,6 +74,9 @@ if (in_array($claveModulo, $modulosConLogica, true) && file_exists($archivoModul
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= htmlspecialchars($tituloModulo) ?> — <?= htmlspecialchars($config['nombre_negocio']) ?></title>
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png" />
+<link rel="icon" type="image/png" href="../img/Favicon.png" />
 <script src="https://cdn.tailwindcss.com"></script>
 <?php if ($claveModulo === 'reportes'): ?>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>

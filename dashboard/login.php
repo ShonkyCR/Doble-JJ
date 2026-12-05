@@ -42,6 +42,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Iniciar sesión — <?= htmlspecialchars($config['nombre_negocio'] ?? 'Panel Financiero') ?></title>
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png" />
+<link rel="icon" type="image/png" href="../img/Favicon.png" />
 <link rel="stylesheet" href="assets/css/styles.css">
 <!-- Anti-FOUC tema -->
 <script>
@@ -79,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <label for="usuario">Usuario</label>
             <input type="text" id="usuario" name="usuario" required autofocus
                    value="<?= htmlspecialchars($_POST['usuario'] ?? '') ?>"
-                   autocomplete="username" class="campo-claro" placeholder="tu_usuario">
+                   autocomplete="username" class="campo-claro" placeholder="usuario">
         </div>
 
         <div class="login-campo">
