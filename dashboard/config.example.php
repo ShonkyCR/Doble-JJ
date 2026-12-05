@@ -17,13 +17,32 @@ if (defined('DOUBLEJ_CONFIG_LOADED')) {
 define('DOUBLEJ_CONFIG_LOADED', true);
 
 // ---------------------------------------------------------
-// BASE DE DATOS — MySQL en DreamHost
+// BASE DE DATOS — un único punto de credenciales.
+// Local (XAMPP) cuando se sirve desde localhost/127.0.0.1 o por CLI;
+// DreamHost en cualquier otro hostname (producción).
 // ---------------------------------------------------------
-define('DB_HOST', 'mysql.dominio.com'); // Hostname MySQL en DreamHost
-define('DB_PORT', '3306');              // Puerto MySQL
-define('DB_NAME', 'nombre_bd');         // Nombre de la base de datos
-define('DB_USER', 'usuario_bd');        // Usuario MySQL
-define('DB_PASS', 'contrasena_bd');     // Contraseña MySQL
+$host = strtolower((string) ($_SERVER['SERVER_NAME'] ?? $_SERVER['HTTP_HOST'] ?? ''));
+$esLocal = (
+    PHP_SAPI === 'cli'
+    || $host === 'localhost'
+    || str_starts_with($host, 'localhost:')
+    || $host === '127.0.0.1'
+    || str_starts_with($host, '127.0.0.1:')
+);
+
+if ($esLocal) {
+    define('DB_HOST', '127.0.0.1');      // MySQL local (XAMPP)
+    define('DB_PORT', '3306');
+    define('DB_NAME', 'nombre_bd_local');
+    define('DB_USER', 'root');
+    define('DB_PASS', 'clave_local');
+} else {
+    define('DB_HOST', 'mysql.dominio.com'); // Hostname MySQL en DreamHost
+    define('DB_PORT', '3306');              // Puerto MySQL
+    define('DB_NAME', 'nombre_bd');         // Nombre de la base de datos
+    define('DB_USER', 'usuario_bd');        // Usuario MySQL
+    define('DB_PASS', 'contrasena_bd');     // Contraseña MySQL
+}
 
 // Ruta base de la carpeta del dashboard, detectada automáticamente desde
 // la URL: "/dashboard" en el servidor, y la subcarpeta que toque en local.

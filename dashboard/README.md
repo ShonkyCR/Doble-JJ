@@ -74,7 +74,8 @@ resto del código entra por `conectarDB()` — no existe ninguna otra conexión
 
 - `config.php` está en `.gitignore` **y** el `.htaccess` bloquea su lectura por
   HTTP: sus credenciales no se suben a Git ni se sirven en el navegador.
-- `config.php` ya viene apuntando a DreamHost
+- `config.php` detecta el entorno: en `localhost`/CLI usa MySQL local (base
+  `doublej`) y en cualquier otro host usa DreamHost
   (`mysql.doublejsolutions.com:3306`, base `doublej`). `config.example.php` es
   solo la plantilla con valores genéricos para otro despliegue.
 - Esquema: las 11 tablas ya están creadas en `doublej`. Los archivos `sql/`
