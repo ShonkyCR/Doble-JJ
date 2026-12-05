@@ -5,8 +5,8 @@ Options -Indexes
     DirectorySlash On
 </IfModule>
 
-# Proteger archivos sensibles de configuración, conexión y reglas
-<FilesMatch "^(config(\.example)?\.php|db\.php|\.htaccess)$">
+# Proteger archivos sensibles de configuración, conexión, notas y esquemas
+<FilesMatch "^(config(\.example)?\.php|db\.php|\.htaccess|.*\.md|.*\.sql)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -19,8 +19,8 @@ Options -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Bloquear acceso HTTP directo a carpetas internas (sql/ e includes/)
-    RewriteRule ^(sql|includes)(/.*)?$ - [F,L]
+    # Bloquear acceso HTTP directo a la carpeta interna includes/
+    RewriteRule ^includes(/.*)?$ - [F,L]
 
     # Evitar redirecciones desde la raíz del sitio hacia el index.html estático
     RewriteRule ^ - [L]

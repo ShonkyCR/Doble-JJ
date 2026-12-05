@@ -204,9 +204,10 @@ ob_start();
                        value="<?= htmlspecialchars($usuarioConfig['nombre'] ?? '') ?>" class="campo-claro">
             </div>
             <div class="mb-3">
-                <label class="text-sm font-medium block mb-1">Tu correo (con el que entras)</label>
-                <input type="email" name="email" maxlength="160" required
-                       value="<?= htmlspecialchars($usuarioConfig['email'] ?? '') ?>" class="campo-claro">
+                <label class="text-sm font-medium block mb-1">Tu usuario (con el que entras)</label>
+                <input type="text" name="usuario" maxlength="32" required
+                       pattern="[a-z0-9._-]{3,32}" title="De 3 a 32 caracteres: letras, números, punto, guion o guion bajo"
+                       value="<?= htmlspecialchars($usuarioConfig['usuario'] ?? '') ?>" class="campo-claro">
             </div>
             <button type="submit" class="rounded-full px-5 py-2.5 text-sm font-semibold" style="background:var(--color-ink); color:var(--color-paper)">
                 Guardar mis datos
@@ -269,7 +270,7 @@ ob_start();
                         <tr class="<?= !$u['activo'] ? 'fila-inactiva' : '' ?>">
                             <td>
                                 <strong><?= htmlspecialchars($u['nombre']) ?></strong>
-                                <br><span class="text-xs" style="color:var(--color-ink-soft)"><?= htmlspecialchars($u['email']) ?></span>
+                                <br><span class="text-xs" style="color:var(--color-ink-soft)"><?= htmlspecialchars($u['usuario']) ?></span>
                                 <?php if ($esYo): ?>
                                     <span class="badge-select ml-1" style="background:var(--color-teal-bg); color:var(--color-teal)">Tú</span>
                                 <?php endif; ?>
@@ -318,8 +319,10 @@ ob_start();
                 <input type="text" name="nombre" required maxlength="120" placeholder="Nombre completo" class="campo-claro">
             </div>
             <div>
-                <label class="text-sm font-medium block mb-1">Correo</label>
-                <input type="email" name="email" required maxlength="160" placeholder="correo@ejemplo.com" class="campo-claro">
+                <label class="text-sm font-medium block mb-1">Usuario</label>
+                <input type="text" name="usuario" required maxlength="32"
+                       pattern="[a-z0-9._-]{3,32}" title="De 3 a 32 caracteres: letras, números, punto, guion o guion bajo"
+                       placeholder="nombre_usuario" class="campo-claro">
             </div>
             <div>
                 <label class="text-sm font-medium block mb-1">Rol</label>

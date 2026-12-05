@@ -1,13 +1,13 @@
 -- =========================================================
 -- Esquema SQL — Double J Solutions (Panel Administrativo)
--- Importar este archivo desde phpMyAdmin seleccionando primero
--- la base de datos destino:
---   - Local (XAMPP): doublej
---   - Producción (DreamHost): tu BD creada en el panel
+-- Importar este archivo sobre la base de datos destino de DreamHost
+-- (`doublej`) desde phpMyAdmin o desde la consola SQL.
+-- El usuario y la contraseña de la BD se configuran en
+-- dashboard/config.php (DB_NAME / DB_USER / DB_PASS), no aquí.
 --
 -- Moneda: dólares (USD)
 -- NOTA: la tabla `usuarios` se crea aquí vacía; el sistema crea los
--- usuarios de ejemplo (dueno@demo.com / super@demo.com) automáticamente
+-- usuarios iniciales definidos en config.php (USUARIOS_INICIALES)
 -- en la primera visita a login.php.
 -- =========================================================
 
@@ -43,17 +43,19 @@ CREATE TABLE transacciones (
 ) ENGINE=InnoDB;
 
 -- =========================================================
--- Usuarios (roles). Las filas las crea login.php automáticamente.
+-- Usuarios (roles). Las filas las crea login.php automáticamente
+-- a partir de USUARIOS_INICIALES (config.php).
+-- El login usa nombre de usuario, no correo.
 -- =========================================================
 CREATE TABLE usuarios (
     id            INT AUTO_INCREMENT PRIMARY KEY,
     nombre        VARCHAR(120) NOT NULL,
-    email         VARCHAR(160) NOT NULL,
+    usuario       VARCHAR(160) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     rol           ENUM('dueno','superadmin') NOT NULL DEFAULT 'dueno',
     activo        TINYINT(1) NOT NULL DEFAULT 1,
     creado_en     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE KEY uq_usuarios_email (email)
+    UNIQUE KEY uq_usuarios_usuario (usuario)
 ) ENGINE=InnoDB;
 
 -- =========================================================

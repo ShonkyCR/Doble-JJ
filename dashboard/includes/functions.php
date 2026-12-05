@@ -957,52 +957,6 @@ function eliminarNominaSemanal(PDO $pdo, int $id): bool
 }
 
 /**
- * Estimado de costo mensual de planilla. Para quienes ganan por hora
- * se asume una jornada de tiempo completo (8h x 22 días ≈ 176h/mes)
- * solo como referencia; el monto real depende de las horas que
- * reporte cada quien.
- */
-function calcularCostoMensualPlanilla(array $colaboradores): float
-{
-    $horasMesReferencia = 176;
-    $total = 0.0;
-    foreach ($colaboradores as $c) {
-        if (!$c['activo']) {
-            continue;
-        }
-        $tarifa = (float) $c['tarifa'];
-        $total += match ($c['tipo_pago']) {
-            'hora' => $tarifa * $horasMesReferencia,
-            'semana' => $tarifa * 4,
-            'quincena' => $tarifa * 2,
-            default => $tarifa, // 'mes'
-        };
-    }
-    return $total;
-}
-
-/**
- * Costo semanal total de la planilla para colaboradores activos.
- * Para pagos quincenales se toma la mitad (tarifa / 2).
- */
-function calcularCostoSemanalPlanilla(array $colaboradores): float
-{
-    $total = 0.0;
-    foreach ($colaboradores as $c) {
-        if (!$c['activo']) {
-            continue;
-        }
-        $tarifa = (float) $c['tarifa'];
-        $total += match ($c['tipo_pago']) {
-            'semana' => $tarifa,
-            'quincena' => round($tarifa / 2, 2),
-            default => round($tarifa / 4, 2), // 'mes'
-        };
-    }
-    return $total;
-}
-
-/**
  * Gasto real acumulado de planilla en el mes hasta la fecha actual (hoy).
  * Suma los pagos con fecha <= hoy dentro del mes.
  */
@@ -1023,83 +977,6 @@ function obtenerGastoPlanillaAcumuladoMes(PDO $pdo, ?string $mes = null): float
     );
     $stmt->execute([':desde' => $desde, ':hasta' => $hasta]);
     return (float) $stmt->fetch()['total'];
-}
-
-/**
- * Pagos esperados de un colaborador en un mes (YYYY-MM).
- * Devuelve filas listas para transacciones tipo=gasto:
- * [{fecha, monto, descripcion, frecuencia}]
- * Las semanas inician los días 01, 08, 15 y 22 para reflejarse
- * a medida que transcurre cada semana del mes.
- */
-function pagosPlanillaEnMes(array $colaborador, string $mes): array
-{
-    if (!preg_match('/^\d{4}-\d{2}$/', $mes)) {
-        $mes = date('Y-m');
-    }
-    $dia1 = $mes . '-01';
-    $tarifa = round((float) $colaborador['tarifa'], 2);
-    $nombre = (string) $colaborador['nombre'];
-    $frecuencia = (string) $colaborador['tipo_pago'];
-
-    return match ($frecuencia) {
-        'semana' => [
-            [
-                'fecha' => $mes . '-01',
-                'monto' => $tarifa,
-                'descripcion' => 'Pago semanal 1 — ' . $nombre,
-                'frecuencia' => 'semana',
-            ],
-            [
-                'fecha' => $mes . '-08',
-                'monto' => $tarifa,
-                'descripcion' => 'Pago semanal 2 — ' . $nombre,
-                'frecuencia' => 'semana',
-            ],
-            [
-                'fecha' => $mes . '-15',
-                'monto' => $tarifa,
-                'descripcion' => 'Pago semanal 3 — ' . $nombre,
-                'frecuencia' => 'semana',
-            ],
-            [
-                'fecha' => $mes . '-22',
-                'monto' => $tarifa,
-                'descripcion' => 'Pago semanal 4 — ' . $nombre,
-                'frecuencia' => 'semana',
-            ],
-        ],
-        'quincena' => [
-            [
-                'fecha' => $mes . '-01',
-                'monto' => $tarifa,
-                'descripcion' => 'Pago quincenal 1 — ' . $nombre,
-                'frecuencia' => 'quincena',
-            ],
-            [
-                'fecha' => $mes . '-15',
-                'monto' => $tarifa,
-                'descripcion' => 'Pago quincenal 2 — ' . $nombre,
-                'frecuencia' => 'quincena',
-            ],
-        ],
-        'hora' => [
-            [
-                'fecha' => $dia1,
-                'monto' => round($tarifa * 176, 2),
-                'descripcion' => 'Pago por hora (est. 176h) — ' . $nombre,
-                'frecuencia' => 'hora',
-            ],
-        ],
-        default => [
-            [
-                'fecha' => $dia1,
-                'monto' => $tarifa,
-                'descripcion' => 'Salario mensual — ' . $nombre,
-                'frecuencia' => 'mes',
-            ],
-        ],
-    };
 }
 
 /**
@@ -1728,11 +1605,11 @@ function listarUsuarios(PDO $pdo): array
     return $pdo->query('SELECT * FROM usuarios ORDER BY id ASC')->fetchAll();
 }
 
-/** Busca un usuario por correo (devuelve la fila o false). */
-function usuarioPorEmail(PDO $pdo, string $email): array|false
+/** Busca un usuario por nombre de usuario (devuelve la fila o false). */
+function usuarioPorLogin(PDO $pdo, string $login): array|false
 {
-    $stmt = $pdo->prepare('SELECT * FROM usuarios WHERE email = :e LIMIT 1');
-    $stmt->execute([':e' => $email]);
+    $stmt = $pdo->prepare('SELECT * FROM usuarios WHERE usuario = :u LIMIT 1');
+    $stmt->execute([':u' => strtolower(trim($login))]);
     $fila = $stmt->fetch();
     return $fila ?: false;
 }
@@ -1743,19 +1620,39 @@ function contarSuperadminsActivos(PDO $pdo): int
     return (int) $pdo->query("SELECT COUNT(*) AS c FROM usuarios WHERE rol = 'superadmin' AND activo = 1")->fetch()['c'];
 }
 
+/**
+ * Valida un nombre de usuario (3–32 caracteres: letras, números,
+ * punto, guion y guion bajo). Devuelve null si es válido o un
+ * string con el motivo del error.
+ */
+function validarNombreUsuario(string $login): ?string
+{
+    if ($login === '') {
+        return 'El usuario es obligatorio.';
+    }
+    if (mb_strlen($login) < 3 || mb_strlen($login) > 32) {
+        return 'El usuario debe tener entre 3 y 32 caracteres.';
+    }
+    if (!preg_match('/^[a-z0-9._-]+$/', $login)) {
+        return 'El usuario solo puede llevar letras, números, punto, guion y guion bajo (sin espacios).';
+    }
+    return null;
+}
+
 /** Crea un usuario. Devuelve la fila nueva o un string con el error. */
 function crearUsuario(PDO $pdo, array $d): array|string
 {
     $nombre = trim((string) ($d['nombre'] ?? ''));
-    $email = strtolower(trim((string) ($d['email'] ?? '')));
+    $login = strtolower(trim((string) ($d['usuario'] ?? '')));
     $clave = (string) ($d['password'] ?? '');
     $rol = (string) ($d['rol'] ?? 'dueno');
 
     if ($nombre === '') {
         return 'El nombre es obligatorio.';
     }
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        return 'El correo no es válido.';
+    $errorLogin = validarNombreUsuario($login);
+    if ($errorLogin !== null) {
+        return $errorLogin;
     }
     if (mb_strlen($clave) < 6) {
         return 'La contraseña debe tener al menos 6 caracteres.';
@@ -1763,17 +1660,17 @@ function crearUsuario(PDO $pdo, array $d): array|string
     if (!in_array($rol, ['dueno', 'superadmin'], true)) {
         return 'Rol no reconocido.';
     }
-    if (usuarioPorEmail($pdo, $email)) {
-        return 'Ya existe un usuario con ese correo.';
+    if (usuarioPorLogin($pdo, $login)) {
+        return 'Ya existe un usuario con ese nombre.';
     }
 
     $stmt = $pdo->prepare(
-        'INSERT INTO usuarios (nombre, email, password_hash, rol)
-         VALUES (:n, :e, :p, :r)'
+        'INSERT INTO usuarios (nombre, usuario, password_hash, rol)
+         VALUES (:n, :u, :p, :r)'
     );
     $stmt->execute([
         ':n' => $nombre,
-        ':e' => $email,
+        ':u' => $login,
         ':p' => password_hash($clave, PASSWORD_DEFAULT),
         ':r' => $rol,
     ]);
@@ -1807,26 +1704,27 @@ function cambiarContrasenaUsuario(PDO $pdo, int $id, string $claveActual, string
     return true;
 }
 
-/** Actualiza nombre y/o correo de un usuario (su propio perfil). Devuelve la fila o string de error. */
+/** Actualiza nombre y/o usuario de una cuenta (su propio perfil). Devuelve la fila o string de error. */
 function actualizarPerfilUsuario(PDO $pdo, int $id, array $d): array|string
 {
     $nombre = trim((string) ($d['nombre'] ?? ''));
-    $email = strtolower(trim((string) ($d['email'] ?? '')));
+    $login = strtolower(trim((string) ($d['usuario'] ?? '')));
 
     if ($nombre === '') {
         return 'Tu nombre no puede quedar vacío.';
     }
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        return 'El correo no es válido.';
+    $errorLogin = validarNombreUsuario($login);
+    if ($errorLogin !== null) {
+        return $errorLogin;
     }
 
-    $existente = usuarioPorEmail($pdo, $email);
+    $existente = usuarioPorLogin($pdo, $login);
     if ($existente && (int) $existente['id'] !== $id) {
-        return 'Ese correo ya está en uso por otra cuenta.';
+        return 'Ese usuario ya está en uso por otra cuenta.';
     }
 
-    $stmt = $pdo->prepare('UPDATE usuarios SET nombre = :n, email = :e WHERE id = :id');
-    $stmt->execute([':n' => $nombre, ':e' => $email, ':id' => $id]);
+    $stmt = $pdo->prepare('UPDATE usuarios SET nombre = :n, usuario = :u WHERE id = :id');
+    $stmt->execute([':n' => $nombre, ':u' => $login, ':id' => $id]);
     $stmt = $pdo->prepare('SELECT * FROM usuarios WHERE id = :id');
     $stmt->execute([':id' => $id]);
     return $stmt->fetch();

@@ -10,20 +10,30 @@ Dashboard para pequeños negocios de **remodelación, construcción y limpieza**
 | **Dueño** (`dueno`) | Modo Resumen (semáforo, ingresos/gastos/utilidad) y una **lista básica** de sus movimientos, sin alertas ni análisis. |
 | **Superadmin** (`superadmin`) | Todo lo anterior, más el **Detalle de auditoría** (gastos atípicos, margen, filtros) y el módulo **Auditoría y capacitación**: KPIs y hallazgos (peligros, alertas y buenas prácticas) para exponerle al dueño sus falencias, con recomendaciones accionables. |
 
-Cuentas creadas automáticamente en la primera visita a `login.php`:
+## Acceso
 
-- Dueño: `dueno@demo.com` / `dueno123`
-- Superadmin: `super@demo.com` / `super123`
+El login usa **nombre de usuario** (no correo): `usuario` + `contraseña`.
 
-> El desarrollador (tú) tiene acceso al código y a la base de datos por fuera
-> de la aplicación; el superadmin es un usuario con perfil de administración
-> y finanzas, sin acceso técnico.
+Las cuentas iniciales se definen en `config.php` → `USUARIOS_INICIALES` y solo
+se crean en la primera visita a `login.php`, y **únicamente si la tabla
+`usuarios` está vacía**. Si dejas el array en `[]`, no se crea ninguna cuenta
+y las das de alta desde **Configuración → Usuarios y accesos** (solo superadmin).
+
+| Usuario | Rol | Qué ve |
+|---------|-----|--------|
+| el que definas con `rol => 'dueno'` | Dueño | Resumen y movimientos |
+| el que definas con `rol => 'superadmin'` | Superadmin | Todo + Auditoría + gestión de usuarios |
+
+> Las contraseñas nunca se guardan en claro: solo el hash bcrypt en la BD.
+> El desarrollador tiene acceso al código y a la base de datos por fuera de la
+> aplicación; el superadmin es un usuario con perfil de administración y
+> finanzas, sin acceso técnico.
 
 ## Estructura de archivos
 
 ```
-finanzas_dashboard/
-├── login.php                  # Inicio de sesión (crea usuarios demo la 1ª vez)
+dashboard/
+├── login.php                  # Inicio de sesión por nombre de usuario (crea USUARIOS_INICIALES la 1ª vez)
 ├── logout.php                 # Cierra sesión
 ├── index.php                  # Dashboard (Resumen + Movimientos/Detalle según rol)
 ├── modulo.php                 # Router de módulos del menú lateral
@@ -50,20 +60,41 @@ finanzas_dashboard/
 │   ├── css/styles.css         # Sistema de diseño (tokens, login, hallazgos)
 │   └── js/                    # main.js, modulos.js
 ├── sql/
-│   ├── schema.sql             # BD completa con datos de ejemplo (USD)
-│   └── migracion_v2.sql       # Solo instalaciones anteriores
+│   ├── schema.sql             # BD completa, para instalar desde cero
+│   └── migracion_v2.sql       # Migración para instalaciones anteriores
 └── README.md
 ```
 
-## Instalación local con XAMPP
+## Base de datos (DreamHost)
 
-1. Copia la carpeta dentro de `htdocs`.
-2. Enciende **Apache** y **MySQL**.
-3. Importa `sql/schema.sql` desde phpMyAdmin
-   (si ya tenías una BD anterior, importa `sql/migracion_v2.sql` en su lugar).
-4. Revisa credenciales en `db.php` (por defecto `root` sin contraseña).
-5. Abre `http://localhost/finanzas_dashboard/login.php` y entra con las
-   cuentas de ejemplo.
+Todas las credenciales viven en **un solo archivo**: `dashboard/config.php`
+(`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`). `db.php` lo lee y el
+resto del código entra por `conectarDB()` — no existe ninguna otra conexión
+(MySQLi, `.env`, etc.) en el proyecto.
+
+- `config.php` está en `.gitignore` **y** el `.htaccess` bloquea su lectura por
+  HTTP: sus credenciales no se suben a Git ni se sirven en el navegador.
+- `config.php` ya viene apuntando a DreamHost
+  (`mysql.doublejsolutions.com:3306`, base `doublej`). `config.example.php` es
+  solo la plantilla con valores genéricos para otro despliegue.
+- Esquema: las 11 tablas ya están creadas en `doublej`. Los archivos `sql/`
+  se conservan para reinstalar o migrar desde phpMyAdmin / consola SQL; su
+  carpeta tiene `.htaccess` que prohíbe servirlos por HTTP. No contienen
+  credenciales: estas solo viven en `config.php`.
+- Al primer acceso el sistema aplica una migración suave: crea la tabla
+  `usuarios`, renombra `usuarios.email` → `usuarios.usuario` en instalaciones
+  anteriores, elimina los usuarios de ejemplo y da de alta
+  `USUARIOS_INICIALES` si no hay cuentas.
+
+## Cuentas iniciales
+
+Se definen en `config.php` → `USUARIOS_INICIALES` y solo se crean si la tabla
+`usuarios` está vacía:
+
+- Dueño: `jsalazar` / `admin123`
+- Superadmin: `jdelgado` / `dev123`
+
+> Cámbialas desde **Configuración → Mi cuenta** después del primer inicio.
 
 ## Módulos
 
@@ -91,7 +122,7 @@ finanzas_dashboard/
 
 ## Notas de diseño / decisiones
 
-- **Moneda**: USD (`const MONEDA` en `db.php`).
+- **Moneda**: USD (`const MONEDA` en `config.php`).
 - **Categorías** alineadas al rubro: ingresos de Remodelación / Construcción /
   Limpieza; gastos de Materiales, Nómina, Contratistas, Transporte, Seguros y
   permisos, Servicios públicos, Marketing y Otros gastos (se ajustan en
@@ -101,7 +132,9 @@ finanzas_dashboard/
   preparadas (PDO) en todo, y guardas de rol en páginas y endpoints.
 - **Migración suave**: `asegurarEsquemaAuth()` crea la tabla `usuarios`,
   agrega las columnas nuevas de `facturas` / `transacciones` (incl. origen
-  planilla) y siembra los usuarios demo si la tabla está vacía, sin pasos
+  planilla), renombra `usuarios.email` → `usuarios.usuario` en instalaciones
+  anteriores, elimina los usuarios de ejemplo de versiones previas y siembra
+  los usuarios de `USUARIOS_INICIALES` si la tabla está vacía, sin pasos
   manuales.
 
 ## Próximos pasos sugeridos

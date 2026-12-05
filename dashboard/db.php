@@ -21,7 +21,12 @@ function conectarDB(): PDO
         return $pdo;
     }
 
-    $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4';
+    // DB_HOST/DB_PORT/DB_NAME/DB_USER/DB_PASS vienen de config.php
+    // (único punto de credenciales del proyecto).
+    $dsn = 'mysql:host=' . DB_HOST
+         . (defined('DB_PORT') && (string) DB_PORT !== '' ? ';port=' . (string) DB_PORT : '')
+         . ';dbname=' . DB_NAME
+         . ';charset=utf8mb4';
 
     $opciones = [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,

@@ -4,8 +4,8 @@
 --
 -- Agrega: tabla usuarios, columnas de vinculación en facturas,
 -- y estado del proyecto en contactos (proyecto_finalizado).
--- Los usuarios de ejemplo los crea el sistema automáticamente
--- en la primera visita a login.php.
+-- Los usuarios iniciales los crea el sistema automáticamente en la
+-- primera visita a login.php, a partir de USUARIOS_INICIALES (config.php).
 -- =========================================================
 
 
@@ -13,13 +13,17 @@
 CREATE TABLE IF NOT EXISTS usuarios (
     id            INT AUTO_INCREMENT PRIMARY KEY,
     nombre        VARCHAR(120) NOT NULL,
-    email         VARCHAR(160) NOT NULL,
+    usuario       VARCHAR(160) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     rol           ENUM('dueno','superadmin') NOT NULL DEFAULT 'dueno',
     activo        TINYINT(1) NOT NULL DEFAULT 1,
     creado_en     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE KEY uq_usuarios_email (email)
+    UNIQUE KEY uq_usuarios_usuario (usuario)
 ) ENGINE=InnoDB;
+
+-- El login pasó de correo a nombre de usuario. Esta línea falla (y se
+-- ignora) si la tabla ya se creó con la columna `usuario`:
+ALTER TABLE usuarios CHANGE COLUMN email usuario VARCHAR(160) NOT NULL;
 
 -- Estas dos líneas fallan (y se ignoran) si las columnas ya existen:
 ALTER TABLE facturas ADD COLUMN contacto_id INT DEFAULT NULL;

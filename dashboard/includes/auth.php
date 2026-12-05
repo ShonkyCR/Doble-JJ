@@ -3,6 +3,9 @@
  * includes/auth.php
  * Sesión, roles (dueno / superadmin) y guardas de acceso.
  *
+ * Identificación: se entra con un NOMBRE DE USUARIO (no con un correo),
+ * definido en la columna `usuarios.usuario`.
+ *
  * Roles:
  *  - dueno      → ve el Resumen y una lista básica de sus movimientos.
  *  - superadmin → además ve el Detalle de auditoría y el módulo
@@ -76,8 +79,10 @@ function esSuperadmin(): bool
 
 /**
  * Crea la tabla de usuarios, agrega columnas nuevas a facturas si
- * faltan (migración suave) y siembra los usuarios de ejemplo cuando
- * la tabla queda vacía. Se ejecuta una sola vez por petición.
+ * faltan (migración suave), renombra `usuarios.email` → `usuarios.usuario`
+ * en instalaciones anteriores y crea los usuarios iniciales definidos
+ * en `USUARIOS_INICIALES` (config.php) cuando la tabla queda vacía.
+ * Se ejecuta una sola vez por petición.
  */
 function asegurarEsquemaAuth(PDO $pdo, bool $forzar = false): void
 {
@@ -94,13 +99,22 @@ function asegurarEsquemaAuth(PDO $pdo, bool $forzar = false): void
     $pdo->exec("CREATE TABLE IF NOT EXISTS usuarios (
         id            INT AUTO_INCREMENT PRIMARY KEY,
         nombre        VARCHAR(120) NOT NULL,
-        email         VARCHAR(160) NOT NULL,
+        usuario       VARCHAR(160) NOT NULL,
         password_hash VARCHAR(255) NOT NULL,
         rol           ENUM('dueno','superadmin') NOT NULL DEFAULT 'dueno',
         activo        TINYINT(1) NOT NULL DEFAULT 1,
         creado_en     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        UNIQUE KEY uq_usuarios_email (email)
+        UNIQUE KEY uq_usuarios_usuario (usuario)
     ) ENGINE=InnoDB");
+
+    // Instalaciones anteriores: el login pasó de correo a nombre de usuario.
+    if ($pdo->query("SHOW COLUMNS FROM usuarios LIKE 'email'")->fetch()) {
+        $pdo->exec("ALTER TABLE usuarios CHANGE COLUMN email usuario VARCHAR(160) NOT NULL");
+    }
+
+    // Borrado de los usuarios de ejemplo de versiones anteriores (una sola vez:
+    // en cuanto se eliminan, la tabla ya no está vacía y no se repite).
+    $pdo->exec("DELETE FROM usuarios WHERE usuario IN ('dueno@demo.com', 'super@demo.com')");
 
     // Columnas nuevas en facturas y transacciones (para instalaciones anteriores)
     foreach ([
@@ -123,20 +137,26 @@ function asegurarEsquemaAuth(PDO $pdo, bool $forzar = false): void
         $_SESSION['auth_esquema_listo'] = true;
     }
 
-    // Usuarios de ejemplo solo si nadie se ha registrado todavía
+    // Usuarios iniciales definidos en config.php (USUARIOS_INICIALES).
+    // Si no están definidos, no se crea ningún usuario: las cuentas se
+    // dan de alta desde Configuración → Usuarios y accesos.
     $total = (int) $pdo->query('SELECT COUNT(*) AS c FROM usuarios')->fetch()['c'];
-    if ($total === 0) {
-        $semilla = [
-            ['Dueño del negocio (demo)', 'dueno@demo.com',  'dueno123',  'dueno'],
-            ['Superadmin (demo)',        'super@demo.com',  'super123',  'superadmin'],
-        ];
+    if ($total === 0 && defined('USUARIOS_INICIALES') && is_array(USUARIOS_INICIALES)) {
         $stmt = $pdo->prepare(
-            'INSERT INTO usuarios (nombre, email, password_hash, rol) VALUES (:n, :e, :p, :r)'
+            'INSERT INTO usuarios (nombre, usuario, password_hash, rol) VALUES (:n, :u, :p, :r)'
         );
-        foreach ($semilla as [$nombre, $email, $clave, $rol]) {
+        foreach (USUARIOS_INICIALES as $fila) {
+            $login = strtolower(trim((string) ($fila['usuario'] ?? '')));
+            $clave = (string) ($fila['password'] ?? '');
+            $rol   = ($fila['rol'] ?? 'dueno') === 'superadmin' ? 'superadmin' : 'dueno';
+            $nombre = trim((string) ($fila['nombre'] ?? ''));
+
+            if ($nombre === '' || $login === '' || mb_strlen($clave) < 6) {
+                continue;
+            }
             $stmt->execute([
                 ':n' => $nombre,
-                ':e' => $email,
+                ':u' => $login,
                 ':p' => password_hash($clave, PASSWORD_DEFAULT),
                 ':r' => $rol,
             ]);
@@ -144,11 +164,12 @@ function asegurarEsquemaAuth(PDO $pdo, bool $forzar = false): void
     }
 }
 
-/** Intenta iniciar sesión. Devuelve el usuario o false si no coincide. */
-function intentarLogin(PDO $pdo, string $email, string $clave): array|false
+/** Intenta iniciar sesión con nombre de usuario. Devuelve el usuario o false si no coincide. */
+function intentarLogin(PDO $pdo, string $login, string $clave): array|false
 {
-    $stmt = $pdo->prepare('SELECT * FROM usuarios WHERE email = :e AND activo = 1 LIMIT 1');
-    $stmt->execute([':e' => $email]);
+    $login = strtolower(trim($login));
+    $stmt = $pdo->prepare('SELECT * FROM usuarios WHERE usuario = :u AND activo = 1 LIMIT 1');
+    $stmt->execute([':u' => $login]);
     $usuario = $stmt->fetch();
 
     if (!$usuario || !password_verify($clave, $usuario['password_hash'])) {
@@ -157,10 +178,10 @@ function intentarLogin(PDO $pdo, string $email, string $clave): array|false
 
     session_regenerate_id(true);
     $_SESSION['usuario'] = [
-        'id'     => (int) $usuario['id'],
-        'nombre' => $usuario['nombre'],
-        'email'  => $usuario['email'],
-        'rol'    => $usuario['rol'],
+        'id'      => (int) $usuario['id'],
+        'nombre'  => $usuario['nombre'],
+        'usuario' => $usuario['usuario'],
+        'rol'     => $usuario['rol'],
     ];
 
     return $_SESSION['usuario'];
@@ -218,15 +239,4 @@ function requerirLoginApiForm(): array
         exit;
     }
     return usuarioActual();
-}
-
-/** Guarda para secciones exclusivas del superadmin. */
-function requerirSuperadmin(): array
-{
-    $usuario = requerirLoginPagina();
-    if ($usuario['rol'] !== 'superadmin') {
-        header('Location: ' . prefijoDashboard() . 'index.php');
-        exit;
-    }
-    return $usuario;
 }

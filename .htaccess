@@ -4,6 +4,20 @@ DirectoryIndex index.html index.php
     DirectorySlash On
 </IfModule>
 
+# No servir notas, esquemas ni metadatos de desarrollo
+<FilesMatch "\.(md|sql|ts|log)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Ocultar el repositorio Git
+RedirectMatch 404 /\.git(/|$)
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 

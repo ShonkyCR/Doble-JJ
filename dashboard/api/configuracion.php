@@ -10,7 +10,7 @@
  *  - eliminar_logo       → quita el logo guardado
  *  - guardar_imagen_dashboard  → sube/actualiza la imagen/portada del dashboard (multipart)
  *  - eliminar_imagen_dashboard → quita la imagen del dashboard
- *  - guardar_perfil      → nombre/correo de la cuenta en sesión
+ *  - guardar_perfil      → nombre/usuario de la cuenta en sesión
  *  - cambiar_clave       → cambia la contraseña de la cuenta en sesión
  *  - crear_usuario       → superadmin: da de alta una cuenta
  *  - eliminar_usuario    → superadmin: borra una cuenta
@@ -48,10 +48,10 @@ function volverUsuario(string $ok = '', string $error = ''): never
 function refrescarSesionUsuario(array $fila): void
 {
     $_SESSION['usuario'] = [
-        'id'     => (int) $fila['id'],
-        'nombre' => $fila['nombre'],
-        'email'  => $fila['email'],
-        'rol'    => $fila['rol'],
+        'id'      => (int) $fila['id'],
+        'nombre'  => $fila['nombre'],
+        'usuario' => $fila['usuario'],
+        'rol'     => $fila['rol'],
     ];
 }
 
@@ -148,11 +148,11 @@ try {
         exit;
     }
 
-    /* ---------------- Mi perfil (nombre y correo) ---------------- */
+    /* ---------------- Mi perfil (nombre y usuario) ---------------- */
     if ($accion === 'guardar_perfil') {
         $resultado = actualizarPerfilUsuario($pdo, (int) $usuario['id'], [
             'nombre' => $_POST['nombre'] ?? '',
-            'email' => $_POST['email'] ?? '',
+            'usuario' => $_POST['usuario'] ?? '',
         ]);
         if (is_string($resultado)) {
             volverUsuario('', $resultado);

@@ -1,7 +1,8 @@
 <?php
 /**
  * login.php
- * Inicio de sesión. Crea los usuarios de ejemplo la primera vez.
+ * Inicio de sesión por nombre de usuario. Crea los usuarios
+ * iniciales de config.php (USUARIOS_INICIALES) la primera vez.
  */
 
 declare(strict_types=1);
@@ -22,13 +23,13 @@ $config = obtenerConfiguracion($pdo);
 $error = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = trim((string) ($_POST['email'] ?? ''));
+    $login = trim((string) ($_POST['usuario'] ?? ''));
     $clave = (string) ($_POST['password'] ?? '');
 
-    if ($email === '' || $clave === '') {
-        $error = 'Ingresa tu correo y tu contraseña.';
-    } elseif (intentarLogin($pdo, $email, $clave) === false) {
-        $error = 'Correo o contraseña incorrectos.';
+    if ($login === '' || $clave === '') {
+        $error = 'Ingresa tu usuario y tu contraseña.';
+    } elseif (intentarLogin($pdo, $login, $clave) === false) {
+        $error = 'Usuario o contraseña incorrectos.';
     } else {
         header('Location: index.php');
         exit;
@@ -68,17 +69,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <p class="etiqueta-mono login-eyebrow"><?= htmlspecialchars($config['nombre_negocio'] ?? 'Panel de gestión') ?></p>
         <h1 class="font-display login-titulo">Iniciar sesión</h1>
-        <p class="login-sub">Entra con tu cuenta de dueño o de superadmin.</p>
+        <p class="login-sub">Entra con tu usuario y tu contraseña.</p>
 
         <?php if ($error): ?>
             <div class="aviso aviso-error login-aviso"><?= htmlspecialchars($error) ?></div>
         <?php endif; ?>
 
         <div class="login-campo">
-            <label for="email">Correo</label>
-            <input type="email" id="email" name="email" required autofocus
-                   value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
-                   autocomplete="username" class="campo-claro" placeholder="tu@correo.com">
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="usuario" required autofocus
+                   value="<?= htmlspecialchars($_POST['usuario'] ?? '') ?>"
+                   autocomplete="username" class="campo-claro" placeholder="tu_usuario">
         </div>
 
         <div class="login-campo">
@@ -93,8 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </button>
 
         <p class="login-nota">
-            Cuentas de prueba: <strong>dueno@demo.com</strong> / dueno123 ·
-            <strong>super@demo.com</strong> / super123
+            ¿No tienes acceso? Pide tu usuario y contraseña al administrador del panel.
         </p>
     </form>
 </div>
