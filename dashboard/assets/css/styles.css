@@ -21,6 +21,7 @@
    la paleta cálida tipo cafetería, para que sirva igual a una
    constructora, una empresa de limpieza o un consultorio dental. */
 :root {
+    color-scheme: light;
     --color-paper: #F3F5F8;
     --color-paper-card: #FFFFFF;
     --color-ink: #1C2733;
@@ -62,6 +63,7 @@
 
 /* ---- Tokens (Modo Detalle / oscuro, tipo libro contable) ---- */
 .tema-libro {
+    color-scheme: dark;
     --color-bg-dark: #1B2027;
     --color-surface-dark: #232A33;
     --color-surface-dark-2: #1F252D;
@@ -234,6 +236,7 @@ body {
    MODO DETALLE — tema "libro contable"
    ========================================================= */
 .panel-detalle {
+    color-scheme: dark;
     background: var(--color-bg-dark);
     color: var(--color-text-dark);
     border-radius: 22px;
@@ -589,7 +592,7 @@ body {
 .campo-claro {
     width: 100%;
     border: 1px solid var(--color-line);
-    background: #fff;
+    background: var(--color-paper-card);
     border-radius: 10px;
     padding: 0.6rem 0.8rem;
     font-family: var(--font-body);
@@ -601,6 +604,31 @@ body {
     outline: none;
     border-color: var(--color-teal);
     box-shadow: 0 0 0 3px var(--color-teal-bg);
+}
+
+.campo-claro::placeholder {
+    color: var(--color-ink-soft);
+    opacity: 0.8;
+}
+
+/* Campos nativos que no llevan .campo-claro (filtros de fecha/mes, selects,
+   textareas) también deben seguir el tema activo, claro u oscuro. */
+input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="color"]):not([type="range"]):not(.campo-claro):not(.campo),
+select:not(.campo-claro):not(.campo),
+textarea:not(.campo-claro):not(.campo) {
+    color: var(--color-ink);
+    background-color: var(--color-paper-card);
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    padding: 0.6rem 0.8rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+}
+
+/* Algunos navegadores ignoran color-scheme en las opciones del select */
+option {
+    color: var(--color-ink);
+    background: var(--color-paper-card);
 }
 
 .chip-tipo {
@@ -945,6 +973,7 @@ body.tema-oscuro .btn-tema-toggle::after {
 /* ---- Modo oscuro global (se activa agregando .tema-oscuro a <html> o <body>) ---- */
 html.tema-oscuro,
 body.tema-oscuro {
+    color-scheme: dark;
     --color-paper: #1B2027;
     --color-paper-card: #232A33;
     --color-ink: #E9E6DC;
@@ -964,8 +993,9 @@ body.tema-oscuro {
     --color-gris-bg: rgba(160, 171, 184, 0.15);
 }
 
+html.tema-oscuro .campo-claro,
 body.tema-oscuro .campo-claro {
-    background: #1B2027;
+    background: var(--color-paper);
     color: var(--color-ink);
     border-color: var(--color-line);
 }
