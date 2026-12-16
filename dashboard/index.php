@@ -140,10 +140,28 @@ $etiquetaSegundoModo = $esSuperadmin ? 'Detalle (auditoría)' : 'Movimientos';
                         </button>
                         <h1 class="font-display text-lg font-semibold truncate">Dashboard</h1>
                     </div>
-                    <button type="button" data-tema-toggle class="btn-tema-toggle flex-shrink-0" aria-label="Alternar tema" title="Alternar tema">
-                        <svg class="icono-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                        <svg class="icono-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                    </button>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        <!-- Acceso directo a los 7 tutoriales en YouTube (sin modal ni reproductor) -->
+                        <details class="tutoriales">
+                            <summary class="btn-tutoriales" aria-label="Ver videos tutoriales y guías" title="Videos tutoriales y guías">
+                                <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                <span id="tutoriales-texto" class="btn-tutoriales-texto">Tutoriales</span>
+                            </summary>
+                            <div class="tutoriales-menu" role="menu" aria-label="Lista de tutoriales en video">
+                                <a class="tutoriales-item" href="https://youtu.be/0HlW9vfisPI?si=njz8K6bpLWUbuHLP" target="_blank" rel="noopener noreferrer">Tutorial #1 | Dashboard Administrativo – Sesión introductoria y panel de control</a>
+                                <a class="tutoriales-item" href="https://youtu.be/ThViXj_huXw?si=qfSSXpDsMVfxNA5e" target="_blank" rel="noopener noreferrer">Tutorial #2 | Dashboard Administrativo – Ingresos por clientes y control de facturas</a>
+                                <a class="tutoriales-item" href="https://youtu.be/v__NXzD_mFE?si=gnTWbj_CWd9az3KD" target="_blank" rel="noopener noreferrer">Módulo 03 | Registro y Control de Gastos Empresariales | Dashboard Administrativo</a>
+                                <a class="tutoriales-item" href="https://youtu.be/n801jSX6qL4?si=ZqhPb69rrAhIHkpz" target="_blank" rel="noopener noreferrer">Módulo 04 | Gestión y Control de Nómina Semanal | Dashboard Administrativo</a>
+                                <a class="tutoriales-item" href="https://youtu.be/-Qcek6n9iSY?si=l3U6CMtEDl4KJrk9" target="_blank" rel="noopener noreferrer">Tutorial #5 | Registro y control de clientes y proveedores</a>
+                                <a class="tutoriales-item" href="https://youtu.be/WFJ1bB3WAR8?si=5lziHDhcMNLCQ3Vb" target="_blank" rel="noopener noreferrer">Tutorial #6 | Adelanto de dinero y control financiero por proyecto -Dashboard Administrativo</a>
+                                <a class="tutoriales-item" href="https://youtu.be/N7EUR0Ux_T0?si=vkx6AI6NM_yRYZIF" target="_blank" rel="noopener noreferrer">Tutorial #7 | Reportes y Análisis Financiero del Negocio – Dashboard Administrativo</a>
+                            </div>
+                        </details>
+                        <button type="button" data-tema-toggle class="btn-tema-toggle flex-shrink-0" aria-label="Alternar tema" title="Alternar tema">
+                            <svg class="icono-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                            <svg class="icono-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Fila 2: Semáforo + Interruptor (derecha) -->
@@ -552,5 +570,16 @@ $etiquetaSegundoModo = $esSuperadmin ? 'Detalle (auditoría)' : 'Movimientos';
 </script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/modulos.js"></script>
+<script>
+    // Etiqueta del menú de tutoriales según el idioma guardado (español por defecto)
+    (function () {
+        try {
+            var texto = document.getElementById('tutoriales-texto');
+            if (texto && localStorage.getItem('idioma_dashboard') === 'en') {
+                texto.textContent = 'Tutorials';
+            }
+        } catch (e) { /* almacenamiento no disponible: se ignora */ }
+    })();
+</script>
 </body>
 </html>
