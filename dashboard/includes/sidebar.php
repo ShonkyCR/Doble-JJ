@@ -3,10 +3,12 @@
  * includes/sidebar.php
  * Menú lateral reutilizable. Cada página que lo incluya debe definir
  * antes la variable $paginaActiva con uno de estos valores:
- * 'dashboard', 'facturas', 'planilla', 'clientes', 'adelantos', 'reportes', 'recordatorios',
- * 'auditoria', 'configuracion'.
+ * 'dashboard', 'facturas', 'gastos', 'planilla', 'clientes', 'adelantos', 'reportes',
+ * 'recordatorios', 'configuracion', 'tutoriales', 'auditoria'.
  *
  * El enlace "Auditoría" solo aparece para usuarios superadmin.
+ * "Tutoriales" navega en la misma pestaña a tutoriales.php (como el resto
+ * de secciones) y se marca como activo cuando $paginaActiva = 'tutoriales'.
  */
 $paginaActiva = $paginaActiva ?? 'dashboard';
 
@@ -73,6 +75,13 @@ $enlaces = [
         'icono' => '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.36a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1.04-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.64a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9a1.7 1.7 0 0 0 1.56 1.04H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.04Z"/>',
     ],
     [
+        'clave' => 'tutoriales',
+        'texto' => 'Tutoriales',
+        'href' => 'tutoriales.php',
+        'id_texto' => 'tutoriales-sidebar-texto',
+        'icono' => '<rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m10 9 5 3-5 3V9Z"/>',
+    ],
+    [
         'clave' => 'auditoria',
         'texto' => 'Auditoría',
         'href' => 'modulo.php?p=auditoria',
@@ -100,8 +109,8 @@ $enlaces = [
             <?php if (!empty($enlace['solo_superadmin']) && !$esSuperadmin) continue; ?>
             <a href="<?= htmlspecialchars($enlace['href']) ?>"
                class="sidebar-link <?= $paginaActiva === $enlace['clave'] ? 'activo' : '' ?>">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><?= $enlace['icono'] ?></svg>
-                <span><?= htmlspecialchars($enlace['texto']) ?></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?= $enlace['icono'] ?></svg>
+                <span<?= !empty($enlace['id_texto']) ? ' id="' . htmlspecialchars($enlace['id_texto']) . '"' : '' ?>><?= htmlspecialchars($enlace['texto']) ?></span>
                 <?php if (!empty($enlace['solo_superadmin'])): ?>
                     <span class="etiqueta-proximamente">Admin</span>
                 <?php elseif (!empty($enlace['badge_count'])): ?>

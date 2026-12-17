@@ -2053,107 +2053,216 @@ input[type="number"].sin-spinners,
 }
 
 /* =========================================================
-   TUTORIALES — Acceso directo a los 7 videos en YouTube
-   Menú nativo <details>: sin modal ni reproductor embebido.
+   TUTORIALES — Página dedicada (tutoriales.php)
+   8 videos en YouTube con portada 16:9, sin modal ni iframe.
    ========================================================= */
-.tutoriales {
-    position: relative;
-    flex-shrink: 0;
+.pagina-tutoriales {
+    min-height: 0;
+    padding: 0;
+    background: transparent;
 }
-.btn-tutoriales {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    height: 40px;
-    padding: 0 0.7rem;
-    border: 1px solid var(--color-line);
-    border-radius: 10px;
-    background: var(--color-paper-card);
-    color: var(--color-ink);
+.tuto-contenedor {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tuto-cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+.tuto-eyebrow {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    white-space: nowrap;
-    cursor: pointer;
-    list-style: none;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    color: var(--color-acento);
 }
-.btn-tutoriales::-webkit-details-marker { display: none; }
-.btn-tutoriales:hover {
-    background: var(--color-teal-bg);
+.tuto-titulo-principal {
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 4vw, 2.15rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-ink);
+}
+.tuto-subtitulo {
+    margin-top: 0.5rem;
+    max-width: 46rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+}
+.tuto-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    padding: 0.6rem 0.95rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-chip);
+    background: var(--color-paper-card);
+    color: var(--color-ink);
+    box-shadow: var(--sombra-card);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.tuto-volver svg { width: 16px; height: 16px; flex-shrink: 0; }
+.tuto-volver:hover,
+.tuto-volver:focus-visible {
     border-color: var(--color-teal);
     color: var(--color-teal);
+    transform: translateX(-2px);
+    outline: none;
 }
-.btn-tutoriales:active { transform: scale(0.95); }
-.btn-tutoriales:focus-visible {
-    outline: 2px solid var(--color-teal);
-    outline-offset: 2px;
+.tuto-volver:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+
+/* Cuadrícula: 4 columnas en escritorio amplio, 3 en mediano,
+   2 en tablet y 1 en móvil. minmax(0,1fr) evita desbordes. */
+.tuto-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
 }
-.tutoriales[open] .btn-tutoriales {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: var(--color-paper);
+@media (max-width: 1100px) {
+    .tuto-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.btn-tutoriales .icono-play {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
-    fill: currentColor;
+@media (max-width: 900px) {
+    .tuto-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .tuto-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-.tutoriales-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    z-index: 60;
-    width: min(340px, calc(100vw - 1.5rem));
-    max-height: min(70vh, 470px);
-    overflow-y: auto;
-    padding: 0.4rem;
-    background: var(--color-paper-card);
+.tuto-tarjeta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
     border: 1px solid var(--color-line);
-    border-radius: 14px;
-    box-shadow: 0 18px 40px -12px rgba(28, 39, 51, 0.35);
-}
-.tutoriales-item {
-    display: block;
-    padding: 0.55rem 0.6rem;
-    border-radius: 9px;
+    border-radius: 18px;
+    background: var(--color-paper-card);
+    box-shadow: var(--sombra-card);
     color: var(--color-ink);
-    font-family: var(--font-body);
-    font-size: 0.78rem;
-    line-height: 1.35;
     text-decoration: none;
-    overflow-wrap: anywhere;
-    transition: background 0.15s ease, color 0.15s ease;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
-.tutoriales-item + .tutoriales-item { margin-top: 0.1rem; }
-.tutoriales-item:hover,
-.tutoriales-item:focus-visible {
-    background: var(--color-teal-bg);
-    color: var(--color-teal);
+.tuto-tarjeta:hover,
+.tuto-tarjeta:focus-visible {
+    transform: translateY(-3px);
+    border-color: rgba(201, 162, 39, 0.6);
+    box-shadow: 0 12px 28px -10px rgba(28, 39, 51, 0.28);
+    outline: none;
+}
+.tuto-tarjeta:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 2px; }
+
+.tuto-portada {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0D1A29;
+}
+.tuto-portada img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+.tuto-tarjeta:hover .tuto-portada img,
+.tuto-tarjeta:focus-visible .tuto-portada img {
+    transform: scale(1.05);
+    filter: brightness(1.06);
+}
+.tuto-play {
+    position: absolute;
+    inset: 0;
+    width: 44px;
+    height: 44px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(9, 20, 33, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    opacity: 0.9;
+    transform: scale(0.95);
+    transition: background 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+.tuto-play svg { width: 18px; height: 18px; fill: #fff; transition: fill 0.18s ease; }
+.tuto-tarjeta:hover .tuto-play,
+.tuto-tarjeta:focus-visible .tuto-play {
+    background: var(--color-acento);
+    border-color: var(--color-acento);
+    opacity: 1;
+    transform: scale(1);
+}
+.tuto-tarjeta:hover .tuto-play svg,
+.tuto-tarjeta:focus-visible .tuto-play svg { fill: #1B2027; }
+.tuto-numero {
+    position: absolute;
+    top: 0.45rem;
+    left: 0.45rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: var(--radius-chip);
+    background: rgba(18, 40, 63, 0.85);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    line-height: 1.4;
 }
 
-/* Móvil: botón compacto de icono y menú contenido en el viewport */
-@media (max-width: 1023px) {
-    .btn-tutoriales { height: 36px; }
+.tuto-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0.85rem 0.9rem 1rem;
 }
-@media (max-width: 767px) {
-    .btn-tutoriales {
-        width: 40px;
-        height: 40px;
-        padding: 0;
-    }
-    .btn-tutoriales-texto { display: none; }
-    .tutoriales-menu {
-        right: -4px;
-        width: min(300px, calc(100vw - 2rem));
-    }
+.tuto-titulo {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
-@media (max-width: 479px) {
-    .btn-tutoriales { width: 36px; height: 36px; }
+.tuto-accion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    color: var(--color-teal);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+.tuto-accion svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+.tuto-pie {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-ink-soft);
+}
+
+/* Móvil (390px–440px): una sola columna, sin textos cortados ni
+   desbordes horizontales. */
+@media (max-width: 600px) {
+    .pagina-tutoriales { padding: 0; }
+    .tuto-cabecera { margin-bottom: 1.25rem; }
+    .tuto-volver { width: 100%; justify-content: center; }
+    .tuto-titulo { font-size: 0.88rem; }
 }

@@ -93,6 +93,16 @@ window.addEventListener('resize', () => {
     }
 });
 
+// Etiqueta bilingüe del acordeón de tutoriales (español por defecto)
+(function idiomaTutoriales() {
+    try {
+        const texto = document.getElementById('tutoriales-sidebar-texto');
+        if (texto && localStorage.getItem('idioma_dashboard') === 'en') {
+            texto.textContent = 'Tutorials';
+        }
+    } catch (e) { /* almacenamiento no disponible: se ignora */ }
+})();
+
 /* -------------------------------------------------
    Alternador Modo Resumen / Modo Detalle
    ------------------------------------------------- */
