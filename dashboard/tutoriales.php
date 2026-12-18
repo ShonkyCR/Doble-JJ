@@ -1,7 +1,7 @@
 <?php
 /**
  * tutoriales.php
- * Página dedicada y limpia con los 8 videos tutoriales del Dashboard
+ * Página dedicada y limpia con los 9 videos tutoriales del Dashboard
  * Administrativo. Se navega desde el sidebar en la misma pestaña,
  * muestra el ítem "Tutoriales" como activo y cada tarjeta abre YouTube
  * en una pestaña nueva (sin modal ni reproductor embebido).
@@ -22,7 +22,7 @@ $config = obtenerConfiguracion($pdo);
 
 $paginaActiva = 'tutoriales';
 
-// Catálogo exacto de los 8 tutoriales (orden #1 → #8).
+// Catálogo exacto de los 9 tutoriales (orden #1 → #9).
 $tutoriales = [
     [
         'num' => 1,
@@ -71,6 +71,12 @@ $tutoriales = [
         'imagen' => 'tuto8.PNG',
         'titulo' => 'Tutorial #8 | Recordatorios y gestión de tareas pendientes | Dashboard Administrativo',
         'url' => 'https://youtu.be/XJz3gudAos4?si=mBUUOPiAi9eq0tEX',
+    ],
+    [
+        'num' => 9,
+        'imagen' => 'tuto9.PNG',
+        'titulo' => 'Tutorial #9 | Configuración inicial y personalización del negocio – Dashboard Administrativo',
+        'url' => 'https://youtu.be/2h4sjytKgLQ?si=ZA2g6bMPyUTmEg_4',
     ],
 ];
 ?>
@@ -203,8 +209,8 @@ $tutoriales = [
                             <?php endforeach; ?>
                         </div>
 
-                        <p class="tuto-pie" data-en="8 tutorials · Opened in a new tab on YouTube">
-                            8 tutoriales · El enlace te llevará al video en Youtube.
+                        <p class="tuto-pie" data-en="9 tutorials · Opened in a new tab on YouTube">
+                            9 tutoriales · El enlace te llevará al video en Youtube.
                         </p>
 
                     </div>
