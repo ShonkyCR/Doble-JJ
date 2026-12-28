@@ -189,23 +189,68 @@ ob_start();
             · por cliente = por proyecto
         </p>
     </div>
-    <form method="get" class="flex items-center gap-2 flex-wrap">
-        <input type="hidden" name="p" value="reportes">
-        <label class="text-sm font-medium" for="cliente-reporte">Cliente</label>
-        <select name="cliente" id="cliente-reporte" class="campo-claro" onchange="this.form.submit()">
-            <option value="">— Todos los activos —</option>
-            <?php foreach ($clientesActivos as $cActivo): ?>
-                <option value="<?= (int) $cActivo['id'] ?>"
-                    <?= $clienteFiltradoId === (int) $cActivo['id'] ? 'selected' : '' ?>>
-                    <?= htmlspecialchars($cActivo['nombre']) ?>
-                </option>
-            <?php endforeach; ?>
-        </select>
-        <label class="text-sm font-medium" for="mes-reporte">Mes</label>
-        <input type="month" name="mes" id="mes-reporte" value="<?= htmlspecialchars($mesConsultado) ?>"
-               class="campo-claro" onchange="this.form.submit()">
-    </form>
+    <div class="flex flex-col items-stretch sm:items-end gap-2.5 w-full sm:w-auto">
+        <form method="get" class="flex items-center gap-2 flex-wrap sm:justify-end">
+            <input type="hidden" name="p" value="reportes">
+            <label class="text-sm font-medium" for="cliente-reporte">Cliente</label>
+            <select name="cliente" id="cliente-reporte" class="campo-claro" onchange="this.form.submit()">
+                <option value="">— Todos los activos —</option>
+                <?php foreach ($clientesActivos as $cActivo): ?>
+                    <option value="<?= (int) $cActivo['id'] ?>"
+                        <?= $clienteFiltradoId === (int) $cActivo['id'] ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($cActivo['nombre']) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+            <label class="text-sm font-medium" for="mes-reporte">Mes</label>
+            <input type="month" name="mes" id="mes-reporte" value="<?= htmlspecialchars($mesConsultado) ?>"
+                   class="campo-claro" onchange="this.form.submit()">
+        </form>
+
+        <?php
+        $paramsExportar = ['formato' => '', 'mes' => $mesConsultado, 'cliente' => $clienteFiltradoId ?? ''];
+        $urlExcel = 'api/exportar_reporte.php?' . http_build_query(array_merge($paramsExportar, ['formato' => 'excel']));
+        $urlPdf = 'api/exportar_reporte.php?' . http_build_query(array_merge($paramsExportar, ['formato' => 'pdf']));
+        ?>
+        <div class="exportar-reporte" role="group" aria-label="Exportar reporte">
+            <div class="exportar-reporte-info">
+                <span class="flex items-center gap-1.5">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                    </svg>
+                    Exportar reporte
+                </span>
+                <small title="<?= htmlspecialchars($nombreMes . ($nombreClienteFiltrado ? ' · ' . $nombreClienteFiltrado : ' · Todos los activos')) ?>">
+                    <?= htmlspecialchars($nombreMes) ?><?= $nombreClienteFiltrado ? ' · ' . htmlspecialchars($nombreClienteFiltrado) : ' · Todos los activos' ?>
+                </small>
+            </div>
+            <div class="exportar-reporte-botones">
+                <a href="<?= htmlspecialchars($urlExcel, ENT_QUOTES) ?>" class="btn-exportar btn-exportar-excel" data-exportar
+                   title="Descargar este reporte en Excel (.xlsx), con datos editables">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18M15 3v18"/>
+                    </svg>
+                    <span>Excel</span>
+                </a>
+                <a href="<?= htmlspecialchars($urlPdf, ENT_QUOTES) ?>" class="btn-exportar btn-exportar-pdf" data-exportar
+                   title="Descargar este reporte en PDF, listo para compartir o imprimir">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/>
+                    </svg>
+                    <span>PDF</span>
+                </a>
+            </div>
+        </div>
+    </div>
 </div>
+<script>
+document.querySelectorAll('[data-exportar]').forEach(function (enlace) {
+    enlace.addEventListener('click', function () {
+        enlace.classList.add('exportando');
+        setTimeout(function () { enlace.classList.remove('exportando'); }, 4000);
+    });
+});
+</script>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
     <div class="tarjeta tarjeta-cifra">

@@ -46,7 +46,10 @@ dashboard/
 │       ├── facturas.php       # Facturación (número auto, edición, clientes del directorio)
 │       ├── planilla.php       # Colaboradores
 │       ├── clientes.php       # Clientes / Proveedores (con edición)
-│       ├── reportes.php       # Gráficas (Chart.js)
+│       ├── reportes.php       # Gráficas (Chart.js) y botones de exportación
+│       ├── reportes_datos.php # Datos compartidos de Reportes para exportar
+│       ├── reportes_excel.php # Generador .xlsx (OOXML + ZipArchive, sin librerías)
+│       └── PdfReporte.php     # Generador PDF vectorial (sin librerías)
 │       ├── auditoria.php      # SOLO superadmin: KPIs + hallazgos
 │       └── configuracion.php  # Datos del negocio y tema
 ├── api/
@@ -55,7 +58,8 @@ dashboard/
 │   ├── facturas.php           # CRUD de facturas (POST normal)
 │   ├── clientes.php           # CRUD de contactos
 │   ├── planilla.php           # CRUD de colaboradores
-│   └── configuracion.php      # Guarda configuración
+│   ├── configuracion.php      # Guarda configuración
+│   └── exportar_reporte.php   # Descarga del reporte en Excel (.xlsx) o PDF
 ├── assets/
 │   ├── css/styles.css         # Sistema de diseño (tokens, login, hallazgos)
 │   └── js/                    # main.js, modulos.js
@@ -115,6 +119,9 @@ Se definen en `config.php` → `USUARIOS_INICIALES` y solo se crean si la tabla
   Gastos (desglose mensual · quincenal · por hora).
 - **Reportes**: ingresos vs gastos, pastel por categoría, utilidad mensual,
   filtro por cliente (proyecto activo) y detalle de planilla por frecuencia.
+  Incluye botones **Excel (.xlsx)** y **PDF** que respetan el mes y el cliente
+  seleccionados: el Excel trae 3 hojas editables (Resumen, Por cliente, Nómina)
+  y el PDF es un documento vectorial listo para imprimir o compartir.
 - **Auditoría y capacitación** (superadmin): KPIs (margen, cartera por
   cobrar, ticket promedio, personal/ingresos, días sin registrar…) y una
   lista de hallazgos ordenada por severidad con recomendación para cada uno,
@@ -143,6 +150,6 @@ Se definen en `config.php` → `USUARIOS_INICIALES` y solo se crean si la tabla
 - Tokens CSRF en todos los formularios.
 - Multi-negocio (SaaS): tabla `negocios` + `negocio_id` en todas las tablas.
 - Usuarios adicionales por negocio (contador, gerente) con permisos propios.
-- Exportar el detalle y los reportes a Excel/PDF.
+- Exportar el detalle de movimientos a Excel/PDF (los reportes ya se exportan).
 - Recordatorios de cobro para facturas por vencer.
 - Enviar facturas por correo electrónico.
